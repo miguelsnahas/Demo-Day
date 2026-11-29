@@ -37,7 +37,7 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'trena', category_id: 'ss', position: 3, name: 'Trena', logo_url: null, stand: null,
-    website_url: 'https://trenaenergia.com', instagram_url: null,
+    website_url: 'https://trenaenergia.com', instagram_url: 'https://www.instagram.com/trenaenergia/?utm_source=ig_web_button_share_sheet',
     tagline: '',
     summary: 'Plataforma de IA que lê dados de múltiplas distribuidoras, detecta cobranças indevidas automaticamente e entrega visão em tempo real de todo o portfólio evitando trabalho manual e recuperando dinheiro',
     founders: [
@@ -50,7 +50,7 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'stac', category_id: 'ss', position: 4, name: 'Stac', logo_url: null, stand: null,
     website_url: 'https://www.trystac.com', instagram_url: 'https://www.instagram.com/trystac/',
     tagline: '',
-    summary: 'A Stac é infraestrutura de IA para empresas brasileiras. Testamos modelos abertos no trabalho real da empresa, rodamos tudo numa máquina só dela e cobramos pela máquina, não pelo uso.',
+    summary: 'Stac é uma empresa de infraestrutura de IA que faz gestão, treinamento e gerenciamento de modelos abertos para empresas.',
     founders: [
       { name: 'Diogo Chiapeta Garcia', role: 'Founder - CTO' },
       { name: 'Felipe Argolo Assis', role: 'Founder - CEO' },
@@ -77,7 +77,7 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'rodo-s', category_id: 'ss', position: 7, name: 'RODO-S', logo_url: null, stand: null,
-    website_url: null, instagram_url: 'https://www.instagram.com/rodo_s.app?igsh=MWg3YWp4NzZrbHRjaQ==',
+    website_url: 'https://rodo-s.com/', instagram_url: 'https://www.instagram.com/rodo_s.app?igsh=MWg3YWp4NzZrbHRjaQ==',
     tagline: '',
     summary: 'A RODO-S é uma plataforma de inteligência e controle de diesel para frotas de caminhões-cegonha. Ela centraliza dados de abastecimento e operação para identificar desvios de consumo.',
     founders: [
@@ -148,9 +148,9 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'mevo', category_id: 'show', position: 6, name: 'MEVO', logo_url: null, stand: null,
-    website_url: 'https://mevoia.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', instagram_url: 'https://www.instagram.com/mevo.ia/',
+    website_url: 'https://mevoia.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', instagram_url: 'https://www.instagram.com/mevo.ia?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==',
     tagline: '',
-    summary: 'Infraestrutura de IA que gera demanda e automatiza a operação de corretores de alto padrão',
+    summary: 'A Mevo é a ponte entre o corretor e a imobiliária, conectando os sistemas que ela já usa e ajudando o dono a estruturar e gerir toda a jornada do corretor, da atração à retenção, com IA.',
     founders: [
       { name: 'Martim Barcki Rocha Antunes', role: 'Founder' },
       { name: 'Henrique Wrobel Maffia Rezende', role: 'Co-founder' },
@@ -168,7 +168,7 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'odan-studio', category_id: 'show', position: 8, name: 'Odan Studio', logo_url: null, stand: null,
     website_url: null, instagram_url: null,
     tagline: '',
-    summary: 'Estúdio de IP nativo de IA. Criamos e animamos personagens próprios para marcas: personagens que viram conteúdo, audiência e ativo. Em vez de alugar atenção, a marca constrói a dela.',
+    summary: 'Estúdio de IP nativo de IA. Criamos e operamos personagens próprios para marcas: personagens que viram conteúdo, audiência e ativo. Em vez de alugar atenção, a marca constrói a dela.',
     founders: [
       { name: 'Letícia Guimarães de Oliveira Crnkovic', role: 'Founder' },
     ],
@@ -194,11 +194,12 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'auro-financas', category_id: 'show', position: 11, name: 'Auro Finanças', logo_url: null, stand: null,
-    website_url: 'https://aurofinancas.com/', instagram_url: null,
+    website_url: 'https://aurofinancas.com/', instagram_url: 'https://www.instagram.com/golden.financas/',
     tagline: '',
     summary: 'Ajudamos pessoas a organizarem suas vidas financeiras e a começarem a investir.',
     founders: [
       { name: 'Pedro de Melo Cruz Avena', role: 'Founder' },
+      { name: 'Yuri Miyazaki', role: 'CEO' },
     ],
   },
   {
