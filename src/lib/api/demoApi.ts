@@ -5,8 +5,8 @@ import { ApiError, type AdminData, type Api, type Attendee, type Rating } from '
  * Backend local (localStorage) com as mesmas regras do banco, para testar o
  * app sem Supabase configurado. Os dados ficam só neste navegador.
  */
-// v15: dados do portfolio de 29/11 (v14: descrições e fotos de 27/11).
-const KEY = 'dd-demo-db-v15';
+// v16: dados do portfolio de 29/11, com a NaoeumMapa atualizada (v15: 29/11 cedo).
+const KEY = 'dd-demo-db-v16';
 
 interface Db extends AdminData {
   sessions: Record<string, string>; // token → attendee_id

@@ -16,6 +16,14 @@ npm run dev
 
 O `npm run dev` abre em **modo demonstração**: os dados ficam só no navegador (entre com `demo@lsb.edu.br`; o código aparece na própria tela; no admin, qualquer e-mail). Para usar o banco real no dev, copie `.env.example` para `.env.local`.
 
+Para gerar a prévia publicável (um único HTML em modo demonstração, com os dados, logos e fotos atuais do banco embutidos):
+
+```bash
+python3 scripts/preview.py --out /tmp/preview --update-seed
+```
+
+`--update-seed` também reescreve os blocos e startups de `src/lib/api/seed.ts` com o que está no banco. Precisa de Pillow (`pip install pillow`).
+
 `npm run build` já usa o banco real (`.env.production`). Publique a pasta `dist`; Vercel e Netlify já estão configurados para a rota `/admin`.
 
 ## Banco

@@ -12,8 +12,8 @@ export const SEED_CATEGORIES: Category[] = [
   { id: 'show', name: 'Showcase', position: 2, slots: 12 },
 ];
 
-// Espelha o banco (dados puxados do portfolio). Fotos e logos ficam de fora: a prévia
-// publicada recebe as imagens embutidas por window.__DD_DEMO_IMAGES__; sem elas, iniciais.
+// Espelha o banco (dados puxados do portfolio; gerado por scripts/preview.py). Fotos e logos
+// ficam de fora: a prévia publicada recebe as imagens por window.__DD_DEMO_IMAGES__; sem elas, iniciais.
 export const SEED_STARTUPS: Startup[] = [
   {
     id: 'centra', category_id: 'ss', position: 1, name: 'Centra', logo_url: null, stand: null,
@@ -70,7 +70,7 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'naoeummapa', category_id: 'ss', position: 6, name: 'NaoeumMapa', logo_url: null, stand: null,
     website_url: 'https://naoeummapa.app', instagram_url: 'https://www.instagram.com/naoeummapa/',
     tagline: '',
-    summary: 'Criamos mundos digitais que nascem da audiência e viram comunidades. Em 1 mês, +350 mil pessoas já constroem, disputam e interagem nos nossos jogos. Tudo feito por dois fundadores e agentes de IA.',
+    summary: 'A gente cria jogos onde as pessoas já estão: no Instagram. Você comenta sua cidade ou seu time e ganha seu lugar no jogo. Já são 387 mil pessoas em 40 dias, sem pagar anúncio.',
     founders: [
       { name: 'João Manoel Ammar de Carvalho', role: 'Founder' },
     ],
