@@ -68,7 +68,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'naoeummapa', category_id: 'ss', position: 6, name: 'NaoeumMapa', logo_url: null, stand: null,
+    id: 'shark-studios', category_id: 'ss', position: 6, name: 'Shark Studios', logo_url: null, stand: null,
     website_url: 'https://naoeummapa.app', instagram_url: 'https://www.instagram.com/naoeummapa/',
     tagline: '',
     summary: 'A gente cria jogos onde as pessoas já estão: no Instagram. Você comenta sua cidade ou seu time e ganha seu lugar no jogo. Já são 387 mil pessoas em 40 dias, sem pagar anúncio.',
@@ -280,5 +280,5 @@ export const SEED_EXAMPLE_RATINGS: [string, string, number | null, InterestId[],
   ['gabi.torres@example.com', 'dressy', 5, ['invest'], 3],
   ['gabi.torres@example.com', 'lits', 4, ['invest', 'news'], 20],
   ['hugo.alves@example.com', 'dressy', 4, ['mentor'], 14],
-  ['hugo.alves@example.com', 'naoeummapa', 3, ['mentor', 'news'], 33],
+  ['hugo.alves@example.com', 'shark-studios', 3, ['mentor', 'news'], 33],
 ];
