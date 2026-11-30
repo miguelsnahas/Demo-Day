@@ -210,7 +210,7 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'auro-financas', category_id: 'show', position: 12, name: 'Auro Finanças', logo_url: null, stand: null,
     website_url: 'https://aurofinancas.com/', instagram_url: 'https://www.instagram.com/golden.financas/',
     tagline: '',
-    summary: 'Ajudamos pessoas a organizarem suas vidas financeiras e a começarem a investir.',
+    summary: 'Investir é complicado e consultoria é cara. A Auro une IA e assessores humanos para tornar isso mais acessível: analisa sua carteira, envia alertas e ajuda você a decidir com clareza e simplicidade.',
     founders: [
       { name: 'Pedro de Melo Cruz Avena', role: 'Founder' },
       { name: 'Yuri Miyazaki', role: 'CEO' },
