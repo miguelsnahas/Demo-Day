@@ -31,7 +31,7 @@ export function Connections({ data, reload }: PageProps) {
     download(
       'demo-day-conexoes.csv',
       toCsv(
-        ['startup', 'pitch', 'email', 'nome', 'empresa', 'interesses', 'nota', 'enviado_em'],
+        ['startup', 'pitch', 'email', 'nome', 'empresa', 'interesses', 'nota', 'comentario', 'enviado_em'],
         rows.map((r) => [
           r.startup?.name ?? '',
           idx[r.rating.startup_id]?.num ?? '',
@@ -40,6 +40,7 @@ export function Connections({ data, reload }: PageProps) {
           r.attendee?.company ?? '',
           r.rating.interests.map(interestLabel).join(', '),
           r.rating.score ?? '',
+          r.rating.comment ?? '',
           new Date(r.rating.updated_at).toLocaleString('pt-BR'),
         ]),
       ),
@@ -119,6 +120,7 @@ export function Connections({ data, reload }: PageProps) {
                         </span>
                       ))}
                     </div>
+                    {r.rating.comment && <p className="rating-comment">“{r.rating.comment}”</p>}
                   </td>
                   <td className="num">{r.rating.score ?? '—'}</td>
                   <td className="muted small nowrap">{fmtDate(r.rating.updated_at)}</td>

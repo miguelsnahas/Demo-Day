@@ -9,6 +9,7 @@ import { Detail } from './Detail';
 import { Jury } from './Jury';
 import { Stands } from './Stands';
 import { Profile } from './Profile';
+import { Info } from './Info';
 
 // "Agora não" vale até fechar o app; na próxima abertura o perfil aparece de novo.
 const SKIP_KEY = 'dd-profile-skip';
@@ -23,12 +24,15 @@ const skipped = (token: string) => {
 export interface Draft {
   score: number;
   flags: InterestId[];
+  /** Comentário opcional. */
+  comment: string;
 }
 
 type Screen =
   | { name: 'home' }
   | { name: 'detail'; id: string; from?: 'map' }
   | { name: 'jury' }
+  | { name: 'info' }
   | { name: 'map'; focus: number | null };
 
 export function PublicApp() {
@@ -75,7 +79,7 @@ export function PublicApp() {
         const d: Record<string, Draft> = {};
         const s: Record<string, boolean> = {};
         for (const r of rs) {
-          d[r.startup_id] = { score: r.score ?? 0, flags: r.interests };
+          d[r.startup_id] = { score: r.score ?? 0, flags: r.interests, comment: r.comment ?? '' };
           s[r.startup_id] = true;
         }
         setDrafts(d);
@@ -156,9 +160,9 @@ export function PublicApp() {
   };
 
   const submit = async (id: string) => {
-    const d = drafts[id] ?? { score: 0, flags: [] };
+    const d = drafts[id] ?? { score: 0, flags: [], comment: '' };
     try {
-      await api.submitRating(session.token, id, d.score || null, d.flags);
+      await api.submitRating(session.token, id, d.score || null, d.flags, d.comment);
       setSent((s) => ({ ...s, [id]: true }));
     } catch (e) {
       if (e instanceof ApiError && e.code === 'invalid_session') logout('Seu acesso foi encerrado. Entre novamente com o e-mail cadastrado.');
@@ -176,7 +180,7 @@ export function PublicApp() {
         <Detail
           startup={startup}
           blocks={blocks}
-          draft={drafts[startup.id] ?? { score: 0, flags: [] }}
+          draft={drafts[startup.id] ?? { score: 0, flags: [], comment: '' }}
           sent={!!sent[startup.id]}
           votingOpen={data.settings.voting_open}
           onChange={(d) => updateDraft(startup.id, d)}
@@ -194,6 +198,8 @@ export function PublicApp() {
           onOpen={(id) => setScreen({ name: 'detail', id, from: 'map' })}
           onBack={goHome}
         />
+      ) : screen.name === 'info' ? (
+        <Info settings={data.settings} onBack={goHome} />
       ) : screen.name === 'jury' ? (
         <Jury settings={data.settings} jurors={data.jurors} onBack={goHome} />
       ) : (
@@ -208,6 +214,7 @@ export function PublicApp() {
           onScrollPos={(y) => (scrollPos.current = y)}
           onOpen={(id) => setScreen({ name: 'detail', id })}
           onJury={() => setScreen({ name: 'jury' })}
+          onInfo={() => setScreen({ name: 'info' })}
           onMap={() => setScreen({ name: 'map', focus: null })}
           onLogout={() => logout()}
           onProfile={() => setProfileOpen('edit')}

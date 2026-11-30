@@ -64,8 +64,8 @@ export function createSupabaseApi(url: string, key: string): Api {
     async myRatings(token) {
       return ok(await db.rpc('demoday_app_my_ratings', { p_token: token })) as MyRating[];
     },
-    async submitRating(token, startupId, score, interests) {
-      ok(await db.rpc('demoday_app_submit_rating', { p_token: token, p_startup_id: startupId, p_score: score, p_interests: interests }));
+    async submitRating(token, startupId, score, interests, comment) {
+      ok(await db.rpc('demoday_app_submit_rating', { p_token: token, p_startup_id: startupId, p_score: score, p_interests: interests, p_comment: comment }));
     },
     async myProfile(token) {
       return ok(await db.rpc('demoday_app_my_profile', { p_token: token })) as MyProfile;
@@ -77,7 +77,7 @@ export function createSupabaseApi(url: string, key: string): Api {
           p_phone: p.phone,
           p_job_title: p.job_title,
           p_company: p.company,
-          p_investor_profile: p.investor_profile,
+          p_investor_profiles: p.investor_profiles,
           p_link_network: p.link_network,
           p_link_capital_interest: p.link_capital_interest,
         }),

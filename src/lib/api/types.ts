@@ -89,6 +89,7 @@ export interface MyRating {
   startup_id: string;
   score: number | null;
   interests: InterestId[];
+  comment?: string | null;
   updated_at: string;
 }
 
@@ -110,6 +111,16 @@ export const NETWORK_OPTIONS: { id: LinkNetwork; label: string }[] = [
 ];
 
 export const investorLabel = (id: string | null | undefined) => INVESTOR_OPTIONS.find((o) => o.id === id)?.label ?? '';
+/** "Sou investidor anjo; Invisto em fundos", na ordem das opções. */
+export const investorLabels = (ids: readonly string[] | null | undefined) =>
+  INVESTOR_OPTIONS.filter((o) => ids?.includes(o.id)).map((o) => o.label).join('; ');
+/** "Não" e "Não, mas tenho interesse" excluem as outras opções (e uma à outra). */
+export const EXCLUSIVE_INVESTOR: InvestorProfile[] = ['interested', 'no'];
+export function toggleInvestor(cur: readonly InvestorProfile[], id: InvestorProfile): InvestorProfile[] {
+  if (cur.includes(id)) return cur.filter((x) => x !== id);
+  if (EXCLUSIVE_INVESTOR.includes(id)) return [id];
+  return [...cur.filter((x) => !EXCLUSIVE_INVESTOR.includes(x)), id];
+}
 export const networkLabel = (id: string | null | undefined) => NETWORK_OPTIONS.find((o) => o.id === id)?.label ?? '';
 export const yesNo = (v: boolean | null | undefined) => (v == null ? '' : v ? 'Sim' : 'Não');
 
@@ -118,7 +129,8 @@ export interface AttendeeProfile {
   phone: string | null;
   job_title: string | null;
   company: string | null;
-  investor_profile: InvestorProfile | null;
+  /** Múltipla escolha. */
+  investor_profiles: InvestorProfile[];
   link_network: LinkNetwork | null;
   link_capital_interest: boolean | null;
 }
@@ -148,6 +160,8 @@ export interface Rating {
   startup_id: string;
   score: number | null;
   interests: InterestId[];
+  /** Comentário opcional sobre a startup. */
+  comment?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -189,7 +203,7 @@ export interface Api {
   /** Confere o código e abre a sessão do público neste aparelho. */
   verifyCode(email: string, code: string): Promise<AttendeeSession>;
   myRatings(token: string): Promise<MyRating[]>;
-  submitRating(token: string, startupId: string, score: number | null, interests: InterestId[]): Promise<void>;
+  submitRating(token: string, startupId: string, score: number | null, interests: InterestId[], comment: string): Promise<void>;
   myProfile(token: string): Promise<MyProfile>;
   saveProfile(token: string, p: AttendeeProfile): Promise<void>;
 

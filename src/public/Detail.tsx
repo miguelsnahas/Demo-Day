@@ -25,7 +25,7 @@ export function Detail({ startup: co, blocks, draft, sent, votingOpen, onChange,
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const meta = pitchIndex(blocks)[co.id];
-  const canSend = votingOpen && (draft.score > 0 || draft.flags.length > 0);
+  const canSend = votingOpen && (draft.score > 0 || draft.flags.length > 0 || draft.comment.trim().length > 0);
 
   const change = (d: Draft) => {
     setError('');
@@ -153,6 +153,22 @@ export function Detail({ startup: co, blocks, draft, sent, votingOpen, onChange,
               );
             })}
           </div>
+        </section>
+
+        <section>
+          <label className="mono sec-label" htmlFor="rating-comment" style={{ display: 'block' }}>
+            Comentário <span className="opt-tag">(opcional)</span>
+          </label>
+          <textarea
+            id="rating-comment"
+            className="comment"
+            rows={3}
+            maxLength={1000}
+            placeholder="Algo que chamou atenção, uma dúvida, uma sugestão…"
+            value={draft.comment}
+            disabled={!votingOpen}
+            onChange={(e) => change({ ...draft, comment: e.target.value })}
+          />
         </section>
       </div>
 
