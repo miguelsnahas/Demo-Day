@@ -19,9 +19,10 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'centra', category_id: 'ss', position: 1, name: 'Centra', logo_url: null, stand: null,
     website_url: 'https://www.centra.ia.br', instagram_url: 'https://www.instagram.com/centra.ed/',
     tagline: '',
-    summary: 'Melhoramos e mapeamos o nível de gestão emocional dos alunos.',
+    summary: 'Existe um ciclo silencioso nas escolas: o aluno é mudo e a escola, cega. A Centra mostra quais alunos merecem atenção, com recomendações psicopedagógicas. Hoje, em mais de 10 escolas.',
     founders: [
       { name: 'Felipe Calderan Gambarini', role: 'Co-founder' },
+      { name: 'Pedro Negri', role: 'Co-founder e CTO' },
       { name: 'Pedro Pinheiros Costa', role: 'Co-founder' },
     ],
   },
