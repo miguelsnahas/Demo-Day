@@ -96,9 +96,9 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'groselia', category_id: 'show', position: 1, name: 'Groselia', logo_url: null, stand: null,
-    website_url: 'https://groselia.com', instagram_url: 'https://www.instagram.com/trygroselia',
+    website_url: 'https://groselia.com/en', instagram_url: 'https://www.instagram.com/trygroselia',
     tagline: '',
-    summary: 'Groselia é o Lovable do marketing. Você descreve o que quer no chat, a plataforma planeja o calendário, cria os posts na identidade da sua marca e publica.',
+    summary: 'A Groselia é uma agência de conteúdo que usa IA e tecnologia própria para cuidar das redes sociais de empresas e marcas pessoais.',
     founders: [
       { name: 'Danilo Lopes Parmegiani', role: 'Founder' },
       { name: 'Pedro Critchi', role: 'Founder' },
@@ -192,6 +192,7 @@ export const SEED_STARTUPS: Startup[] = [
     summary: 'A Vitra Energy é um energético natural e funcional para jovens que buscam energia, foco e vitalidade. Com cafeína natural e ingredientes funcionais, acompanha uma rotina ativa, saudável e dinâmica.',
     founders: [
       { name: 'Fernanda Knijnik', role: 'Founder' },
+      { name: 'Florença Akel', role: 'CMO' },
     ],
   },
   {
