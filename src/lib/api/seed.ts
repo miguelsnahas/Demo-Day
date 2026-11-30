@@ -16,7 +16,37 @@ export const SEED_CATEGORIES: Category[] = [
 // ficam de fora: a prévia publicada recebe as imagens por window.__DD_DEMO_IMAGES__; sem elas, iniciais.
 export const SEED_STARTUPS: Startup[] = [
   {
-    id: 'centra', category_id: 'ss', position: 1, name: 'Centra', logo_url: null, stand: null,
+    id: 'rodo-s', category_id: 'ss', position: 1, name: 'RODO-S', logo_url: null, stand: null,
+    website_url: 'https://rodo-s.com/', instagram_url: 'https://www.instagram.com/rodo_s.app?igsh=MWg3YWp4NzZrbHRjaQ==',
+    tagline: '',
+    summary: 'A RODO-S é uma plataforma de inteligência e controle de diesel para frotas de caminhões-cegonha. Ela centraliza dados de abastecimento e operação para identificar desvios de consumo.',
+    founders: [
+      { name: 'Davi Generoso', role: 'Founder' },
+      { name: 'Luiz Eduardo Moura Ferraz', role: 'Co-founder' },
+    ],
+  },
+  {
+    id: 'drafted', category_id: 'ss', position: 2, name: 'Drafted', logo_url: null, stand: null,
+    website_url: 'https://www.drafted.com.br', instagram_url: 'https://www.instagram.com/drafted.ag/',
+    tagline: '',
+    summary: 'A Drafted é uma Martech para a era da IA. Medimos como marcas são interpretadas por pessoas e máquinas e transformamos esses dados em estratégias de conteúdo, presença digital e creators.',
+    founders: [
+      { name: 'Isabela Ortunho Sliesoraitis', role: 'Founder' },
+      { name: 'Hugo Teruel Mendes', role: 'Co-founder' },
+    ],
+  },
+  {
+    id: 'stac', category_id: 'ss', position: 3, name: 'Stac', logo_url: null, stand: null,
+    website_url: 'https://www.trystac.com', instagram_url: 'https://www.instagram.com/trystac/',
+    tagline: '',
+    summary: 'Stac é uma empresa de infraestrutura de IA que faz gestão, treinamento e gerenciamento de modelos abertos para empresas.',
+    founders: [
+      { name: 'Diogo Chiapeta Garcia', role: 'Founder - CTO' },
+      { name: 'Felipe Argolo Assis', role: 'Founder - CEO' },
+    ],
+  },
+  {
+    id: 'centra', category_id: 'ss', position: 4, name: 'Centra', logo_url: null, stand: null,
     website_url: 'https://www.centra.ia.br', instagram_url: 'https://www.instagram.com/centra.ed/',
     tagline: '',
     summary: 'Existe um ciclo silencioso nas escolas: o aluno é mudo e a escola, cega. A Centra mostra quais alunos merecem atenção, com recomendações psicopedagógicas. Hoje, em mais de 10 escolas.',
@@ -27,48 +57,26 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'dressy', category_id: 'ss', position: 2, name: 'Dressy', logo_url: null, stand: null,
-    website_url: 'https://dressy.app.br', instagram_url: 'https://www.instagram.com/try.dressy/',
-    tagline: '',
-    summary: 'A Dressy é o Intelligent Autopilot para e-commerces de moda: torna a experiência de compra agêntica, do primeiro clique até a compra, e transforma dados sobre cada cliente em mais conversão pra loja.',
-    founders: [
-      { name: 'Gabriela Robatine', role: 'Founder' },
-      { name: 'Izabela Varotti', role: 'Co-founder' },
-    ],
-  },
-  {
-    id: 'trena', category_id: 'ss', position: 3, name: 'Trena', logo_url: null, stand: null,
+    id: 'trena', category_id: 'ss', position: 5, name: 'Trena', logo_url: null, stand: null,
     website_url: 'https://trenaenergia.com', instagram_url: 'https://www.instagram.com/trenaenergia/?utm_source=ig_web_button_share_sheet',
     tagline: '',
-    summary: 'Plataforma de IA que lê dados de múltiplas distribuidoras, detecta cobranças indevidas automaticamente e entrega visão em tempo real de todo o portfólio evitando trabalho manual e recuperando dinheiro',
+    summary: 'A Trena é um agente de IA que lê as contas de energia das empresas, corrige erros e cobranças indevidas, centraliza pagamentos e indica a melhor solução para cada unidade.',
     founders: [
       { name: 'Pedro Gouveia Santos', role: 'Founder' },
       { name: 'Victor Hanna Bertoncello Haddad', role: 'Sócio' },
-      { name: 'João Pedro Ferraz Corrêa Riêra', role: 'Co-founder' },
     ],
   },
   {
-    id: 'stac', category_id: 'ss', position: 4, name: 'Stac', logo_url: null, stand: null,
-    website_url: 'https://www.trystac.com', instagram_url: 'https://www.instagram.com/trystac/',
+    id: 'lits', category_id: 'ss', position: 6, name: 'LITS', logo_url: null, stand: null,
+    website_url: 'https://www.lits.social/', instagram_url: 'https://www.instagram.com/lits.social/',
     tagline: '',
-    summary: 'Stac é uma empresa de infraestrutura de IA que faz gestão, treinamento e gerenciamento de modelos abertos para empresas.',
+    summary: 'LITS é o clube digital de tênis: conecta jogadores por nível, organiza partidas, ranking e torneios, e dá às academias um sistema para gerir aulas, quadras e pagamentos.',
     founders: [
-      { name: 'Diogo Chiapeta Garcia', role: 'Founder - CTO' },
-      { name: 'Felipe Argolo Assis', role: 'Founder - CEO' },
+      { name: 'Arthur Watanabe Imanishi', role: 'Founder' },
     ],
   },
   {
-    id: 'drafted', category_id: 'ss', position: 5, name: 'Drafted', logo_url: null, stand: null,
-    website_url: 'https://www.drafted.com.br', instagram_url: 'https://www.instagram.com/drafted.ag/',
-    tagline: '',
-    summary: 'A Drafted é uma Martech para a era da IA. Medimos como marcas são interpretadas por pessoas e máquinas e transformamos esses dados em estratégias de conteúdo, presença digital e creators.',
-    founders: [
-      { name: 'Isabela Ortunho Sliesoraitis', role: 'Founder' },
-      { name: 'Hugo Teruel Mendes', role: 'Co-founder' },
-    ],
-  },
-  {
-    id: 'shark-studios', category_id: 'ss', position: 6, name: 'Shark Studios', logo_url: null, stand: null,
+    id: 'shark-studios', category_id: 'ss', position: 7, name: 'Shark Studios', logo_url: null, stand: null,
     website_url: 'https://naoeummapa.app', instagram_url: 'https://www.instagram.com/naoeummapa/',
     tagline: '',
     summary: 'A gente cria jogos onde as pessoas já estão: no Instagram. Você comenta sua cidade ou seu time e ganha seu lugar no jogo. Já são 387 mil pessoas em 40 dias, sem pagar anúncio.',
@@ -77,22 +85,13 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'rodo-s', category_id: 'ss', position: 7, name: 'RODO-S', logo_url: null, stand: null,
-    website_url: 'https://rodo-s.com/', instagram_url: 'https://www.instagram.com/rodo_s.app?igsh=MWg3YWp4NzZrbHRjaQ==',
+    id: 'dressy', category_id: 'ss', position: 8, name: 'Dressy', logo_url: null, stand: null,
+    website_url: 'https://dressy.app.br', instagram_url: 'https://www.instagram.com/try.dressy/',
     tagline: '',
-    summary: 'A RODO-S é uma plataforma de inteligência e controle de diesel para frotas de caminhões-cegonha. Ela centraliza dados de abastecimento e operação para identificar desvios de consumo.',
+    summary: 'A Dressy é o Intelligent Autopilot para e-commerces de moda: torna a experiência de compra agêntica, do primeiro clique até a compra, e transforma dados sobre cada cliente em mais conversão pra loja.',
     founders: [
-      { name: 'Davi Generoso', role: 'Founder' },
-      { name: 'Luiz Eduardo Moura Ferraz', role: 'Co-founder' },
-    ],
-  },
-  {
-    id: 'lits', category_id: 'ss', position: 8, name: 'LITS', logo_url: null, stand: null,
-    website_url: 'https://www.lits.social/', instagram_url: 'https://www.instagram.com/lits.social/',
-    tagline: '',
-    summary: 'LITS é o clube digital de tênis: conecta jogadores por nível, organiza partidas, ranking e torneios, e dá às academias um sistema para gerir aulas, quadras e pagamentos.',
-    founders: [
-      { name: 'Arthur Watanabe Imanishi', role: 'Founder' },
+      { name: 'Gabriela Robatine', role: 'Founder' },
+      { name: 'Izabela Varotti', role: 'Co-founder' },
     ],
   },
   {
@@ -198,9 +197,9 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'senia', category_id: 'show', position: 11, name: 'Senia', logo_url: null, stand: null,
-    website_url: 'https://usesenia.com', instagram_url: null,
+    website_url: 'https://usesenia.com', instagram_url: 'https://www.instagram.com/senia.saude/',
     tagline: '',
-    summary: '',
+    summary: 'A Senia é a plataforma de IA que melhora a comunicação entre clínicas e pacientes no WhatsApp, Ligação e outros canais, gerando mais agendamentos e relacionamentos duradouros.',
     founders: [
       { name: 'Davi Fernandes Rizzo', role: 'Co-Founder' },
       { name: 'Eduardo Pacheco Kokis', role: 'Founder' },

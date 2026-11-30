@@ -69,20 +69,17 @@ export function Home({ settings, blocks, hasJury, drafts, sent, email, initialSc
           </div>
         </div>
         <h1 className="title">{settings.name}</h1>
-        <div className="pill-row">
-          <button type="button" className="pill-outline" onClick={onMap}>
+        <div className="quick-row" style={{ gridTemplateColumns: `repeat(${hasJury ? 3 : 2}, minmax(0, 1fr))` }}>
+          <button type="button" className="quick-btn" onClick={onMap}>
             Mapa dos stands
-            <Chevron />
           </button>
           {hasJury && (
-            <button type="button" className="pill-outline" onClick={onJury}>
+            <button type="button" className="quick-btn" onClick={onJury}>
               Conheça os jurados
-              <Chevron />
             </button>
           )}
-          <button type="button" className="pill-outline" onClick={onInfo}>
+          <button type="button" className="quick-btn" onClick={onInfo}>
             Informações úteis
-            <Chevron />
           </button>
         </div>
       </header>
