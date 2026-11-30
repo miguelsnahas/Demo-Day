@@ -1,4 +1,4 @@
-import type { Category, EventSettings, InterestId, Juror, Startup } from './types';
+import type { Attendee, Category, EventSettings, InterestId, Juror, Startup } from './types';
 
 /** Conteúdo inicial do modo demonstração (espelha supabase/seed.sql e o banco). */
 export const SEED_SETTINGS: EventSettings = {
@@ -68,7 +68,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'naoeummapa', category_id: 'ss', position: 6, name: 'NaoeumMapa', logo_url: null, stand: null,
+    id: 'shark-studios', category_id: 'ss', position: 6, name: 'Shark Studios', logo_url: null, stand: null,
     website_url: 'https://naoeummapa.app', instagram_url: 'https://www.instagram.com/naoeummapa/',
     tagline: '',
     summary: 'A gente cria jogos onde as pessoas já estão: no Instagram. Você comenta sua cidade ou seu time e ganha seu lugar no jogo. Já são 387 mil pessoas em 40 dias, sem pagar anúncio.',
@@ -210,7 +210,7 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'auro-financas', category_id: 'show', position: 12, name: 'Auro Finanças', logo_url: null, stand: null,
     website_url: 'https://aurofinancas.com/', instagram_url: 'https://www.instagram.com/golden.financas/',
     tagline: '',
-    summary: 'Ajudamos pessoas a organizarem suas vidas financeiras e a começarem a investir.',
+    summary: 'Investir é complicado e consultoria é cara. A Auro une IA e assessores humanos para tornar isso mais acessível: analisa sua carteira, envia alertas e ajuda você a decidir com clareza e simplicidade.',
     founders: [
       { name: 'Pedro de Melo Cruz Avena', role: 'Founder' },
       { name: 'Yuri Miyazaki', role: 'CEO' },
@@ -251,15 +251,15 @@ export const SEED_ATTENDEES = [...new Set(['demo@lsb.edu.br', 'convidado@demoday
  * Respostas de exemplo do modo demonstração, para o painel não abrir vazio.
  * Pessoas e empresas fictícias (domínio example.com), marcadas como "Exemplo".
  */
-export const SEED_EXAMPLE_PEOPLE: { email: string; name: string; company: string }[] = [
-  { email: 'ana.lima@example.com', name: 'Ana Lima (exemplo)', company: 'Fundo Exemplo Capital' },
-  { email: 'bruno.reis@example.com', name: 'Bruno Reis (exemplo)', company: 'Anjo independente' },
+export const SEED_EXAMPLE_PEOPLE: ({ email: string; name: string; company: string } & Partial<Attendee>)[] = [
+  { email: 'ana.lima@example.com', name: 'Ana Lima (exemplo)', company: 'Fundo Exemplo Capital', job_title: 'Sócia', phone: '(11) 90000-0001', investor_profile: 'vc', link_network: 'no', link_capital_interest: false, profile_completed_at: '2026-11-30T12:00:00.000Z' },
+  { email: 'bruno.reis@example.com', name: 'Bruno Reis (exemplo)', company: 'Anjo independente', job_title: 'Investidor', phone: '(11) 90000-0002', investor_profile: 'angel', link_network: 'interested', link_capital_interest: true, profile_completed_at: '2026-11-30T12:00:00.000Z' },
   { email: 'carla.mota@example.com', name: 'Carla Mota (exemplo)', company: 'Varejo Exemplo S.A.' },
   { email: 'diego.prado@example.com', name: 'Diego Prado (exemplo)', company: 'Aceleradora Exemplo' },
   { email: 'elisa.nunes@example.com', name: 'Elisa Nunes (exemplo)', company: 'Escola Exemplo' },
   { email: 'fabio.souza@example.com', name: 'Fábio Souza (exemplo)', company: 'Corporate Exemplo' },
   { email: 'gabi.torres@example.com', name: 'Gabi Torres (exemplo)', company: 'Fundo Exemplo Capital' },
-  { email: 'hugo.alves@example.com', name: 'Hugo Alves (exemplo)', company: 'Mentor independente' },
+  { email: 'hugo.alves@example.com', name: 'Hugo Alves (exemplo)', company: 'Mentor independente', job_title: 'Consultor', phone: '(21) 90000-0003', investor_profile: 'interested', link_network: 'yes', link_capital_interest: true, profile_completed_at: '2026-11-30T12:00:00.000Z' },
 ];
 
 /** [e-mail, startup, nota, interesses, minutos atrás] */
@@ -280,5 +280,5 @@ export const SEED_EXAMPLE_RATINGS: [string, string, number | null, InterestId[],
   ['gabi.torres@example.com', 'dressy', 5, ['invest'], 3],
   ['gabi.torres@example.com', 'lits', 4, ['invest', 'news'], 20],
   ['hugo.alves@example.com', 'dressy', 4, ['mentor'], 14],
-  ['hugo.alves@example.com', 'naoeummapa', 3, ['mentor', 'news'], 33],
+  ['hugo.alves@example.com', 'shark-studios', 3, ['mentor', 'news'], 33],
 ];

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { api, ApiError, type AttendeeSession, type InterestId, type PublicData } from '../lib/api';
+import { api, ApiError, type AttendeeProfile, type AttendeeSession, type InterestId, type MyProfile, type PublicData } from '../lib/api';
 import { buildLineup } from '../lib/lineup';
 import { errorMessage } from '../lib/errors';
 import { loadSession, storeSession } from './session';
@@ -8,6 +8,17 @@ import { Home } from './Home';
 import { Detail } from './Detail';
 import { Jury } from './Jury';
 import { Stands } from './Stands';
+import { Profile } from './Profile';
+
+// "Agora não" vale até fechar o app; na próxima abertura o perfil aparece de novo.
+const SKIP_KEY = 'dd-profile-skip';
+const skipped = (token: string) => {
+  try {
+    return sessionStorage.getItem(SKIP_KEY) === token;
+  } catch {
+    return false;
+  }
+};
 
 export interface Draft {
   score: number;
@@ -28,6 +39,8 @@ export function PublicApp() {
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [sent, setSent] = useState<Record<string, boolean>>({});
   const [loginNotice, setLoginNotice] = useState('');
+  const [profile, setProfile] = useState<MyProfile | null>(null);
+  const [profileOpen, setProfileOpen] = useState<'first' | 'edit' | null>(null);
   const scrollPos = useRef(0);
 
   const logout = useCallback((notice = '') => {
@@ -35,6 +48,8 @@ export function PublicApp() {
     setSession(null);
     setDrafts({});
     setSent({});
+    setProfile(null);
+    setProfileOpen(null);
     setScreen({ name: 'home' });
     setLoginNotice(notice);
   }, []);
@@ -71,6 +86,43 @@ export function PublicApp() {
       },
     );
   }, [session, logout]);
+
+  // Complemento de perfil: abre por cima da ordem dos pitchs enquanto não tiver sido respondido.
+  useEffect(() => {
+    if (!session) return;
+    api.myProfile(session.token).then(
+      (p) => {
+        setProfile(p);
+        if (!p.completed_at && !skipped(session.token)) setProfileOpen('first');
+      },
+      () => {
+        /* sem perfil: o app segue normal; sessão inválida já é tratada acima */
+      },
+    );
+  }, [session]);
+
+  const saveProfile = async (p: AttendeeProfile) => {
+    if (!session) return;
+    try {
+      await api.saveProfile(session.token, p);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'invalid_session') logout('Seu acesso foi encerrado. Entre novamente com o e-mail cadastrado.');
+      throw e;
+    }
+    setProfile({ ...p, completed_at: new Date().toISOString() });
+    setProfileOpen(null);
+  };
+
+  const closeProfile = () => {
+    if (profileOpen === 'first' && session) {
+      try {
+        sessionStorage.setItem(SKIP_KEY, session.token);
+      } catch {
+        /* ignora */
+      }
+    }
+    setProfileOpen(null);
+  };
 
   const blocks = useMemo(() => (data ? buildLineup(data.categories, data.startups) : []), [data]);
 
@@ -158,8 +210,11 @@ export function PublicApp() {
           onJury={() => setScreen({ name: 'jury' })}
           onMap={() => setScreen({ name: 'map', focus: null })}
           onLogout={() => logout()}
+          onProfile={() => setProfileOpen('edit')}
+          profilePending={!!profile && !profile.completed_at}
         />
       )}
+      {profileOpen && screen.name === 'home' && <Profile initial={profile} firstTime={profileOpen === 'first'} onSave={saveProfile} onClose={closeProfile} />}
     </div>
   );
 }

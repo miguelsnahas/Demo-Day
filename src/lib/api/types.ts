@@ -92,13 +92,49 @@ export interface MyRating {
   updated_at: string;
 }
 
-export interface Attendee {
+export type InvestorProfile = 'angel' | 'funds' | 'vc' | 'interested' | 'no';
+export type LinkNetwork = 'yes' | 'no' | 'interested';
+
+export const INVESTOR_OPTIONS: { id: InvestorProfile; label: string }[] = [
+  { id: 'angel', label: 'Sou investidor anjo' },
+  { id: 'funds', label: 'Invisto em fundos' },
+  { id: 'vc', label: 'Trabalho com venture capital' },
+  { id: 'interested', label: 'Não, mas tenho interesse' },
+  { id: 'no', label: 'Não' },
+];
+
+export const NETWORK_OPTIONS: { id: LinkNetwork; label: string }[] = [
+  { id: 'yes', label: 'Sim' },
+  { id: 'no', label: 'Não' },
+  { id: 'interested', label: 'Tenho interesse' },
+];
+
+export const investorLabel = (id: string | null | undefined) => INVESTOR_OPTIONS.find((o) => o.id === id)?.label ?? '';
+export const networkLabel = (id: string | null | undefined) => NETWORK_OPTIONS.find((o) => o.id === id)?.label ?? '';
+export const yesNo = (v: boolean | null | undefined) => (v == null ? '' : v ? 'Sim' : 'Não');
+
+/** Complemento de perfil que a pessoa responde no app depois de entrar. */
+export interface AttendeeProfile {
+  phone: string | null;
+  job_title: string | null;
+  company: string | null;
+  investor_profile: InvestorProfile | null;
+  link_network: LinkNetwork | null;
+  link_capital_interest: boolean | null;
+}
+
+export interface MyProfile extends AttendeeProfile {
+  completed_at: string | null;
+}
+
+export interface Attendee extends Partial<Omit<AttendeeProfile, 'company'>> {
   id: string;
   email: string;
   name: string | null;
   company: string | null;
   created_at: string;
   last_login_at: string | null;
+  profile_completed_at?: string | null;
 }
 
 export interface AttendeeInput {
@@ -154,6 +190,8 @@ export interface Api {
   verifyCode(email: string, code: string): Promise<AttendeeSession>;
   myRatings(token: string): Promise<MyRating[]>;
   submitRating(token: string, startupId: string, score: number | null, interests: InterestId[]): Promise<void>;
+  myProfile(token: string): Promise<MyProfile>;
+  saveProfile(token: string, p: AttendeeProfile): Promise<void>;
 
   // Admin
   adminSignIn(email: string, password: string): Promise<void>;

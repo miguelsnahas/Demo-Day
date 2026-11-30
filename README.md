@@ -61,7 +61,7 @@ Para o "Entrar com Google" voltar para o Demo Day (e não para o portfolio), a U
 - Remover um e-mail no admin derruba a sessão dessa pessoa e apaga as respostas dela.
 - Com a votação encerrada, o banco recusa novos envios.
 - Entrar exige um código de 6 dígitos enviado ao e-mail inscrito, em cada aparelho novo. O código vale 10 minutos, aceita 5 tentativas e o banco guarda só o hash (bcrypt). Limite de 1 código a cada 30 s e 5 a cada 15 min por pessoa.
-- O envio é da edge function `supabase/functions/demoday-app-send-code` (sem JWT), pelo Resend, com o remetente `NOTIFICATION_EMAIL_FROM` (padrão `Link Ventures <notificacoes@linkventures.com.br>`). Precisa do secret `RESEND_API_KEY` no projeto (Supabase → Edge Functions → Secrets) e do domínio verificado no Resend; sem a chave, o app mostra "Não conseguimos enviar o e-mail agora".
+- O envio é da edge function `supabase/functions/demoday-app-send-code` (sem JWT), pelo Resend, com o remetente `DEMODAY_EMAIL_FROM` (padrão `Link Ventures Demo Day <codigo@demoday.linkventures.com.br>`, separado do remetente do portfolio). Precisa do secret `RESEND_API_KEY` no projeto (Supabase → Edge Functions → Secrets) e do subdomínio `demoday.linkventures.com.br` verificado no Resend; sem a chave, o app mostra "Não conseguimos enviar o e-mail agora".
 - `demoday_app_login` (entrar só com e-mail) não é mais chamável pelo público.
 
 ## Estrutura
