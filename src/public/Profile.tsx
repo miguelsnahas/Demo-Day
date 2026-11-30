@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { INVESTOR_OPTIONS, NETWORK_OPTIONS, type AttendeeProfile, type MyProfile } from '../lib/api';
+import { INVESTOR_OPTIONS, NETWORK_OPTIONS, toggleInvestor, type AttendeeProfile, type MyProfile } from '../lib/api';
 import { errorMessage } from '../lib/errors';
+import { Check } from '../ui';
 
 interface Props {
   initial: MyProfile | null;
@@ -10,7 +11,7 @@ interface Props {
   onClose: () => void;
 }
 
-const EMPTY: AttendeeProfile = { phone: '', job_title: '', company: '', investor_profile: null, link_network: null, link_capital_interest: null };
+const EMPTY: AttendeeProfile = { phone: '', job_title: '', company: '', investor_profiles: [], link_network: null, link_capital_interest: null };
 
 /** Complemento de perfil: camada sobre a ordem dos pitchs depois do primeiro acesso. */
 export function Profile({ initial, firstTime, onSave, onClose }: Props) {
@@ -22,7 +23,7 @@ export function Profile({ initial, firstTime, onSave, onClose }: Props) {
     setError('');
   };
 
-  const filled = !!p.phone?.trim() && !!p.job_title?.trim() && !!p.company?.trim() && !!p.investor_profile && !!p.link_network && p.link_capital_interest != null;
+  const filled = !!p.phone?.trim() && !!p.job_title?.trim() && !!p.company?.trim() && p.investor_profiles.length > 0 && !!p.link_network && p.link_capital_interest != null;
 
   const submit = async () => {
     if (!filled) {
@@ -73,12 +74,19 @@ export function Profile({ initial, firstTime, onSave, onClose }: Props) {
 
           <fieldset className="q-group">
             <legend className="q">Você é investidor de startups?</legend>
+            <p className="q-help">Pode marcar mais de uma opção.</p>
             <div className="opts">
-              {INVESTOR_OPTIONS.map((o) => (
-                <button key={o.id} type="button" className="opt" aria-pressed={p.investor_profile === o.id} onClick={() => set({ investor_profile: o.id })}>
-                  {o.label}
-                </button>
-              ))}
+              {INVESTOR_OPTIONS.map((o) => {
+                const on = p.investor_profiles.includes(o.id);
+                return (
+                  <button key={o.id} type="button" className="opt check" aria-pressed={on} onClick={() => set({ investor_profiles: toggleInvestor(p.investor_profiles, o.id) })}>
+                    <span aria-hidden="true" className="box">
+                      {on && <Check size={14} />}
+                    </span>
+                    {o.label}
+                  </button>
+                );
+              })}
             </div>
           </fieldset>
 

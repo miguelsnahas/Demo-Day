@@ -6,7 +6,7 @@ import { ApiError, type AdminData, type Api, type Attendee, type Rating } from '
  * app sem Supabase configurado. Os dados ficam só neste navegador.
  */
 // v16: dados do portfolio de 29/11, com a NaoeumMapa atualizada (v15: 29/11 cedo).
-const KEY = 'dd-demo-db-v23';
+const KEY = 'dd-demo-db-v24';
 
 interface Db extends AdminData {
   sessions: Record<string, string>; // token → attendee_id
@@ -46,11 +46,12 @@ function fresh(): Db {
   const ago = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
   const examples: Attendee[] = SEED_EXAMPLE_PEOPLE.map((p, i) => ({ id: uid(), ...p, created_at: created, last_login_at: ago(45 - i * 3) }));
   const byEmail = new Map(examples.map((a) => [a.email, a.id]));
-  const ratings: Rating[] = SEED_EXAMPLE_RATINGS.filter(([, sid]) => SEED_STARTUPS.some((s) => s.id === sid)).map(([email, startup_id, score, interests, min]) => ({
+  const ratings: Rating[] = SEED_EXAMPLE_RATINGS.filter(([, sid]) => SEED_STARTUPS.some((s) => s.id === sid)).map(([email, startup_id, score, interests, min, comment]) => ({
     attendee_id: byEmail.get(email)!,
     startup_id,
     score,
     interests: [...interests].sort(),
+    comment: comment ?? null,
     created_at: ago(min),
     updated_at: ago(min),
   }));
@@ -155,15 +156,16 @@ export function createDemoApi(): Api {
       const id = attendeeFor(token);
       return clone(db().ratings.filter((r) => r.attendee_id === id));
     },
-    async submitRating(token, startupId, score, interests) {
+    async submitRating(token, startupId, score, interests, comment) {
       await delay();
       const id = attendeeFor(token);
       if (!db().settings.voting_open) throw new ApiError('voting_closed');
       const clean = [...new Set(interests)].sort();
-      if (score == null && !clean.length) throw new ApiError('unknown', 'Avaliação vazia');
+      const note = comment.trim().slice(0, 1000) || null;
+      if (score == null && !clean.length && !note) throw new ApiError('unknown', 'Avaliação vazia');
       const existing = db().ratings.find((r) => r.attendee_id === id && r.startup_id === startupId);
-      if (existing) Object.assign(existing, { score, interests: clean, updated_at: now() });
-      else db().ratings.push({ attendee_id: id, startup_id: startupId, score, interests: clean, created_at: now(), updated_at: now() });
+      if (existing) Object.assign(existing, { score, interests: clean, comment: note, updated_at: now() });
+      else db().ratings.push({ attendee_id: id, startup_id: startupId, score, interests: clean, comment: note, created_at: now(), updated_at: now() });
       save();
     },
     async myProfile(token) {
@@ -173,7 +175,7 @@ export function createDemoApi(): Api {
         phone: a.phone ?? null,
         job_title: a.job_title ?? null,
         company: a.company,
-        investor_profile: a.investor_profile ?? null,
+        investor_profiles: a.investor_profiles ?? [],
         link_network: a.link_network ?? null,
         link_capital_interest: a.link_capital_interest ?? null,
         completed_at: a.profile_completed_at ?? null,
@@ -187,7 +189,7 @@ export function createDemoApi(): Api {
         phone: t(p.phone),
         job_title: t(p.job_title),
         company: t(p.company) ?? a.company,
-        investor_profile: p.investor_profile,
+        investor_profiles: [...new Set(p.investor_profiles)],
         link_network: p.link_network,
         link_capital_interest: p.link_capital_interest,
         profile_completed_at: now(),

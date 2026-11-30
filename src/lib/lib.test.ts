@@ -128,3 +128,14 @@ describe('links', () => {
     expect(instagramLabel('https://www.instagram.com/try.dressy/')).toBe('@try.dressy');
   });
 });
+
+describe('toggleInvestor', () => {
+  it('soma opções de investidor e deixa "Não" / "Tenho interesse" exclusivas', async () => {
+    const { toggleInvestor } = await import('./api/types');
+    expect(toggleInvestor(['angel'], 'funds')).toEqual(['angel', 'funds']);
+    expect(toggleInvestor(['angel', 'funds'], 'angel')).toEqual(['funds']);
+    expect(toggleInvestor(['angel', 'vc'], 'no')).toEqual(['no']);
+    expect(toggleInvestor(['no'], 'interested')).toEqual(['interested']);
+    expect(toggleInvestor(['interested'], 'vc')).toEqual(['vc']);
+  });
+});

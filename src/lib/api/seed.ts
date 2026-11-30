@@ -252,21 +252,21 @@ export const SEED_ATTENDEES = [...new Set(['demo@lsb.edu.br', 'convidado@demoday
  * Pessoas e empresas fictícias (domínio example.com), marcadas como "Exemplo".
  */
 export const SEED_EXAMPLE_PEOPLE: ({ email: string; name: string; company: string } & Partial<Attendee>)[] = [
-  { email: 'ana.lima@example.com', name: 'Ana Lima (exemplo)', company: 'Fundo Exemplo Capital', job_title: 'Sócia', phone: '(11) 90000-0001', investor_profile: 'vc', link_network: 'no', link_capital_interest: false, profile_completed_at: '2026-11-30T12:00:00.000Z' },
-  { email: 'bruno.reis@example.com', name: 'Bruno Reis (exemplo)', company: 'Anjo independente', job_title: 'Investidor', phone: '(11) 90000-0002', investor_profile: 'angel', link_network: 'interested', link_capital_interest: true, profile_completed_at: '2026-11-30T12:00:00.000Z' },
+  { email: 'ana.lima@example.com', name: 'Ana Lima (exemplo)', company: 'Fundo Exemplo Capital', job_title: 'Sócia', phone: '(11) 90000-0001', investor_profiles: ['vc'], link_network: 'no', link_capital_interest: false, profile_completed_at: '2026-11-30T12:00:00.000Z' },
+  { email: 'bruno.reis@example.com', name: 'Bruno Reis (exemplo)', company: 'Anjo independente', job_title: 'Investidor', phone: '(11) 90000-0002', investor_profiles: ['angel', 'funds'], link_network: 'interested', link_capital_interest: true, profile_completed_at: '2026-11-30T12:00:00.000Z' },
   { email: 'carla.mota@example.com', name: 'Carla Mota (exemplo)', company: 'Varejo Exemplo S.A.' },
   { email: 'diego.prado@example.com', name: 'Diego Prado (exemplo)', company: 'Aceleradora Exemplo' },
   { email: 'elisa.nunes@example.com', name: 'Elisa Nunes (exemplo)', company: 'Escola Exemplo' },
   { email: 'fabio.souza@example.com', name: 'Fábio Souza (exemplo)', company: 'Corporate Exemplo' },
   { email: 'gabi.torres@example.com', name: 'Gabi Torres (exemplo)', company: 'Fundo Exemplo Capital' },
-  { email: 'hugo.alves@example.com', name: 'Hugo Alves (exemplo)', company: 'Mentor independente', job_title: 'Consultor', phone: '(21) 90000-0003', investor_profile: 'interested', link_network: 'yes', link_capital_interest: true, profile_completed_at: '2026-11-30T12:00:00.000Z' },
+  { email: 'hugo.alves@example.com', name: 'Hugo Alves (exemplo)', company: 'Mentor independente', job_title: 'Consultor', phone: '(21) 90000-0003', investor_profiles: ['interested'], link_network: 'yes', link_capital_interest: true, profile_completed_at: '2026-11-30T12:00:00.000Z' },
 ];
 
-/** [e-mail, startup, nota, interesses, minutos atrás] */
-export const SEED_EXAMPLE_RATINGS: [string, string, number | null, InterestId[], number][] = [
-  ['ana.lima@example.com', 'dressy', 5, ['invest', 'mentor'], 4],
+/** [e-mail, startup, nota, interesses, minutos atrás, comentário?] */
+export const SEED_EXAMPLE_RATINGS: [string, string, number | null, InterestId[], number, string?][] = [
+  ['ana.lima@example.com', 'dressy', 5, ['invest', 'mentor'], 4, 'Tração forte para o estágio. Quero entender melhor o CAC.'],
   ['ana.lima@example.com', 'stac', 3, [], 18],
-  ['ana.lima@example.com', 'drafted', 4, ['news'], 31],
+  ['ana.lima@example.com', 'drafted', 4, ['news'], 31, 'Pitch claro. Faltou falar de concorrência.'],
   ['bruno.reis@example.com', 'dressy', 4, ['invest'], 7],
   ['bruno.reis@example.com', 'drafted', 5, ['invest', 'biz'], 26],
   ['carla.mota@example.com', 'how', 5, ['biz', 'partner'], 9],

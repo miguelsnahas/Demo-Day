@@ -37,7 +37,7 @@ export function Results({ data, reload }: PageProps) {
     download(
       'demo-day-respostas.csv',
       toCsv(
-        ['pitch', 'bloco', 'startup', 'email', 'nome', 'empresa', 'nota', ...INTERESTS.map((i) => i.label), 'enviado_em'],
+        ['pitch', 'bloco', 'startup', 'email', 'nome', 'empresa', 'nota', ...INTERESTS.map((i) => i.label), 'comentario', 'enviado_em'],
         data.ratings.map((r) => {
           const a = attendeesById.get(r.attendee_id);
           const s = byS.get(r.startup_id);
@@ -50,6 +50,7 @@ export function Results({ data, reload }: PageProps) {
             a?.company ?? '',
             r.score ?? '',
             ...INTERESTS.map((i) => (r.interests.includes(i.id) ? 'sim' : '')),
+            r.comment ?? '',
             new Date(r.updated_at).toLocaleString('pt-BR'),
           ];
         }),
@@ -198,7 +199,7 @@ export function Results({ data, reload }: PageProps) {
                   <tr>
                     <th>Pessoa</th>
                     <th className="num">Nota</th>
-                    <th>Interesses</th>
+                    <th>Interesses e comentário</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -220,6 +221,7 @@ export function Results({ data, reload }: PageProps) {
                               </span>
                             ))}
                           </div>
+                          {r.comment && <p className="rating-comment">“{r.comment}”</p>}
                         </td>
                       </tr>
                     );

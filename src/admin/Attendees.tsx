@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { api, investorLabel, networkLabel, yesNo } from '../lib/api';
+import { api, investorLabels, networkLabel, yesNo } from '../lib/api';
 import { download, parseAttendees, toCsv } from '../lib/csv';
 import { errorMessage } from '../lib/errors';
 import { fmtDate } from '../lib/format';
@@ -75,7 +75,7 @@ export function Attendees({ data, reload }: PageProps) {
                   a.company ?? '',
                   a.job_title ?? '',
                   a.phone ?? '',
-                  investorLabel(a.investor_profile),
+                  investorLabels(a.investor_profiles),
                   networkLabel(a.link_network),
                   yesNo(a.link_capital_interest),
                   a.profile_completed_at ? new Date(a.profile_completed_at).toLocaleString('pt-BR') : '',
@@ -192,7 +192,7 @@ export function Attendees({ data, reload }: PageProps) {
                   <td className="small">
                     {a.profile_completed_at ? (
                       <>
-                        <div>{investorLabel(a.investor_profile)}</div>
+                        <div>{investorLabels(a.investor_profiles)}</div>
                         <div className="muted">Link Network: {networkLabel(a.link_network)}</div>
                         <div className="muted">Link Capital: {yesNo(a.link_capital_interest)}</div>
                       </>

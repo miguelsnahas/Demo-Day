@@ -15,6 +15,7 @@ interface Props {
   onScrollPos: (y: number) => void;
   onOpen: (id: string) => void;
   onJury: () => void;
+  onInfo: () => void;
   onMap: () => void;
   onLogout: () => void;
   onProfile: () => void;
@@ -22,7 +23,7 @@ interface Props {
   profilePending: boolean;
 }
 
-export function Home({ settings, blocks, hasJury, drafts, sent, email, initialScroll, onScrollPos, onOpen, onJury, onMap, onLogout, onProfile, profilePending }: Props) {
+export function Home({ settings, blocks, hasJury, drafts, sent, email, initialScroll, onScrollPos, onOpen, onJury, onInfo, onMap, onLogout, onProfile, profilePending }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState(blocks[0]?.category.id ?? '');
@@ -79,6 +80,10 @@ export function Home({ settings, blocks, hasJury, drafts, sent, email, initialSc
               <Chevron />
             </button>
           )}
+          <button type="button" className="pill-outline" onClick={onInfo}>
+            Informações úteis
+            <Chevron />
+          </button>
         </div>
       </header>
 
