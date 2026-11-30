@@ -332,3 +332,8 @@ img.avatar { object-fit: cover; padding: 0; }
 .info-card dd.pw { font-family: var(--mono); font-size: 18px; color: var(--gold); }
 .copy-btn { margin-top: 16px; width: 100%; height: 44px; border-radius: 9999px; border: 1px solid var(--white); background: var(--white); color: var(--navy); font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .info-text { margin: 8px 0 0; font-size: 16px; line-height: 1.45; }
+
+/* Atalhos da tela inicial: os três numa linha só */
+.quick-row { display: grid; gap: 8px; margin-top: 16px; }
+.quick-btn { min-height: 56px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.quick-btn:active { background: var(--paper); }
