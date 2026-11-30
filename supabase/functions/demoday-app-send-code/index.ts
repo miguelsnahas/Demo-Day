@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
     }
     const row = (data as { code: string; attendee_name: string | null; event_name: string | null }[])[0];
     const { subject, html } = codeEmail(row.code, row.attendee_name, row.event_name ?? 'Demo Day');
-    const from = Deno.env.get('NOTIFICATION_EMAIL_FROM') ?? 'Link Ventures <notificacoes@linkventures.com.br>';
+    const from = Deno.env.get('DEMODAY_EMAIL_FROM') ?? 'Link Ventures Demo Day <codigo@demoday.linkventures.com.br>';
 
     const resp = await fetch('https://api.resend.com/emails', {
       method: 'POST',
