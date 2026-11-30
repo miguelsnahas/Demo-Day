@@ -95,16 +95,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'agrosaf-radar', category_id: 'show', position: 1, name: 'Agrosaf Radar', logo_url: null, stand: null,
-    website_url: 'https://agrosafradar.com.br/', instagram_url: 'https://www.instagram.com/agrosafradar/',
-    tagline: '',
-    summary: 'Vigilância por satélite para propriedades rurais: alertas de invasão, desmatamento e construção com prova documental, e análises de solo, crédito de carbono, conformidade ambiental e minérios.',
-    founders: [
-      { name: 'Valentino Arturo Crosara do Valle', role: 'Founder' },
-    ],
-  },
-  {
-    id: 'groselia', category_id: 'show', position: 2, name: 'Groselia', logo_url: null, stand: null,
+    id: 'groselia', category_id: 'show', position: 1, name: 'Groselia', logo_url: null, stand: null,
     website_url: 'https://groselia.com', instagram_url: 'https://www.instagram.com/trygroselia',
     tagline: '',
     summary: 'Groselia é o Lovable do marketing. Você descreve o que quer no chat, a plataforma planeja o calendário, cria os posts na identidade da sua marca e publica.',
@@ -114,18 +105,17 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'persint', category_id: 'show', position: 3, name: 'Persint', logo_url: null, stand: null,
-    website_url: 'https://persint.ai', instagram_url: 'https://www.instagram.com/persint.ai?bqrl=MWFhamg3Z2UwNWl5Zg==',
+    id: 'brinquedoteka', category_id: 'show', position: 2, name: 'Brinquedoteka', logo_url: null, stand: null,
+    website_url: null, instagram_url: null,
     tagline: '',
-    summary: 'A Persint cria agentes de IA que conduzem a jornada do cliente em vendas, atendimento e relacionamento, integrados aos sistemas e às regras de cada empresa. A constante da experiência do cliente.',
+    summary: 'A Brinquedoteka é uma marca de experiências infantis com oficinas DIY para festas, eventos e famílias, onde as crianças brincam, aprendem e criam.',
     founders: [
-      { name: 'Davi Moura Marson', role: 'Founder' },
-      { name: 'Francisco Pigatto Monteiro', role: 'Founder' },
-      { name: 'Italo Andrade', role: 'Founder/CTO' },
+      { name: 'Isadora Bertotti Gonçalves', role: 'Founder' },
+      { name: 'João Victor Ziglio Setembre', role: 'CFO' },
     ],
   },
   {
-    id: 'monttco', category_id: 'show', position: 4, name: 'MonttCO', logo_url: null, stand: null,
+    id: 'monttco', category_id: 'show', position: 3, name: 'MonttCO', logo_url: null, stand: null,
     website_url: 'https://www.monttco.com', instagram_url: 'https://www.instagram.com/monttco/',
     tagline: '',
     summary: 'A MONTT CO. é uma marca de lifestyle e streetwear que une autenticidade, estilo e inovação. Criamos peças exclusivas, com identidade própria, para quem busca viver o lifestyle de viver a vida.',
@@ -137,7 +127,27 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'nero-skincare-for-men', category_id: 'show', position: 5, name: 'Nero Skincare For Men', logo_url: null, stand: null,
+    id: 'agrosaf-radar', category_id: 'show', position: 4, name: 'Agrosaf Radar', logo_url: null, stand: null,
+    website_url: 'https://agrosafradar.com.br/', instagram_url: 'https://www.instagram.com/agrosafradar/',
+    tagline: '',
+    summary: 'Vigilância por satélite para propriedades rurais: alertas de invasão, desmatamento e construção com prova documental, e análises de solo, crédito de carbono, conformidade ambiental e minérios.',
+    founders: [
+      { name: 'Valentino Arturo Crosara do Valle', role: 'Founder' },
+    ],
+  },
+  {
+    id: 'persint', category_id: 'show', position: 5, name: 'Persint', logo_url: null, stand: null,
+    website_url: 'https://persint.ai', instagram_url: 'https://www.instagram.com/persint.ai?bqrl=MWFhamg3Z2UwNWl5Zg==',
+    tagline: '',
+    summary: 'A Persint cria agentes de IA que conduzem a jornada do cliente em vendas, atendimento e relacionamento, integrados aos sistemas e às regras de cada empresa. A constante da experiência do cliente.',
+    founders: [
+      { name: 'Davi Moura Marson', role: 'Founder' },
+      { name: 'Francisco Pigatto Monteiro', role: 'Founder' },
+      { name: 'Italo Andrade', role: 'Founder/CTO' },
+    ],
+  },
+  {
+    id: 'nero-skincare-for-men', category_id: 'show', position: 6, name: 'Nero Skincare For Men', logo_url: null, stand: null,
     website_url: 'https://www.neroformen.com', instagram_url: 'https://instagram.com/neroformenn',
     tagline: '',
     summary: '',
@@ -147,23 +157,13 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'mevo', category_id: 'show', position: 6, name: 'MEVO', logo_url: null, stand: null,
+    id: 'mevo', category_id: 'show', position: 7, name: 'MEVO', logo_url: null, stand: null,
     website_url: 'https://mevoia.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', instagram_url: 'https://www.instagram.com/mevo.ia?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==',
     tagline: '',
     summary: 'A Mevo é a ponte entre o corretor e a imobiliária, conectando os sistemas que ela já usa e ajudando o dono a estruturar e gerir toda a jornada do corretor, da atração à retenção, com IA.',
     founders: [
       { name: 'Martim Barcki Rocha Antunes', role: 'Founder' },
       { name: 'Henrique Wrobel Maffia Rezende', role: 'Co-founder' },
-    ],
-  },
-  {
-    id: 'brinquedoteka', category_id: 'show', position: 7, name: 'Brinquedoteka', logo_url: null, stand: null,
-    website_url: null, instagram_url: null,
-    tagline: '',
-    summary: 'A Brinquedoteka é uma marca de experiências infantis com oficinas DIY para festas, eventos e famílias, onde as crianças brincam, aprendem e criam.',
-    founders: [
-      { name: 'Isadora Bertotti Gonçalves', role: 'Founder' },
-      { name: 'João Victor Ziglio Setembre', role: 'CFO' },
     ],
   },
   {
@@ -195,23 +195,23 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'auro-financas', category_id: 'show', position: 11, name: 'Auro Finanças', logo_url: null, stand: null,
-    website_url: 'https://aurofinancas.com/', instagram_url: 'https://www.instagram.com/golden.financas/',
-    tagline: '',
-    summary: 'Ajudamos pessoas a organizarem suas vidas financeiras e a começarem a investir.',
-    founders: [
-      { name: 'Pedro de Melo Cruz Avena', role: 'Founder' },
-      { name: 'Yuri Miyazaki', role: 'CEO' },
-    ],
-  },
-  {
-    id: 'senia', category_id: 'show', position: 12, name: 'Senia', logo_url: null, stand: null,
+    id: 'senia', category_id: 'show', position: 11, name: 'Senia', logo_url: null, stand: null,
     website_url: 'https://usesenia.com', instagram_url: null,
     tagline: '',
     summary: '',
     founders: [
       { name: 'Davi Fernandes Rizzo', role: 'Co-Founder' },
       { name: 'Eduardo Pacheco Kokis', role: 'Founder' },
+    ],
+  },
+  {
+    id: 'auro-financas', category_id: 'show', position: 12, name: 'Auro Finanças', logo_url: null, stand: null,
+    website_url: 'https://aurofinancas.com/', instagram_url: 'https://www.instagram.com/golden.financas/',
+    tagline: '',
+    summary: 'Ajudamos pessoas a organizarem suas vidas financeiras e a começarem a investir.',
+    founders: [
+      { name: 'Pedro de Melo Cruz Avena', role: 'Founder' },
+      { name: 'Yuri Miyazaki', role: 'CEO' },
     ],
   },
 ];
