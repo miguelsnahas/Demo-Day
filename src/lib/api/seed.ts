@@ -40,11 +40,10 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'trena', category_id: 'ss', position: 3, name: 'Trena', logo_url: null, stand: null,
     website_url: 'https://trenaenergia.com', instagram_url: 'https://www.instagram.com/trenaenergia/?utm_source=ig_web_button_share_sheet',
     tagline: '',
-    summary: 'Plataforma de IA que lê dados de múltiplas distribuidoras, detecta cobranças indevidas automaticamente e entrega visão em tempo real de todo o portfólio evitando trabalho manual e recuperando dinheiro',
+    summary: 'A Trena é um agente de IA que lê as contas de energia das empresas, corrige erros e cobranças indevidas, centraliza pagamentos e indica a melhor solução para cada unidade.',
     founders: [
       { name: 'Pedro Gouveia Santos', role: 'Founder' },
       { name: 'Victor Hanna Bertoncello Haddad', role: 'Sócio' },
-      { name: 'João Pedro Ferraz Corrêa Riêra', role: 'Co-founder' },
     ],
   },
   {
@@ -198,9 +197,9 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'senia', category_id: 'show', position: 11, name: 'Senia', logo_url: null, stand: null,
-    website_url: 'https://usesenia.com', instagram_url: null,
+    website_url: 'https://usesenia.com', instagram_url: 'https://www.instagram.com/senia.saude/',
     tagline: '',
-    summary: '',
+    summary: 'A Senia é a plataforma de IA que melhora a comunicação entre clínicas e pacientes no WhatsApp, Ligação e outros canais, gerando mais agendamentos e relacionamentos duradouros.',
     founders: [
       { name: 'Davi Fernandes Rizzo', role: 'Co-Founder' },
       { name: 'Eduardo Pacheco Kokis', role: 'Founder' },
