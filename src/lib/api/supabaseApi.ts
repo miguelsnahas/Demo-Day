@@ -1,5 +1,5 @@
 import { createClient, type PostgrestError } from '@supabase/supabase-js';
-import { ApiError, type Api, type ApiErrorCode, type AttendeeSession, type MyRating, type PortfolioCompany, type PublicData, type Startup } from './types';
+import { ApiError, type Api, type ApiErrorCode, type AttendeeSession, type MyProfile, type MyRating, type PortfolioCompany, type PublicData, type Startup } from './types';
 
 const KNOWN: ApiErrorCode[] = ['not_registered', 'invalid_session', 'voting_closed', 'invalid_code', 'code_expired', 'too_many_attempts', 'rate_limited'];
 
@@ -66,6 +66,22 @@ export function createSupabaseApi(url: string, key: string): Api {
     },
     async submitRating(token, startupId, score, interests) {
       ok(await db.rpc('demoday_app_submit_rating', { p_token: token, p_startup_id: startupId, p_score: score, p_interests: interests }));
+    },
+    async myProfile(token) {
+      return ok(await db.rpc('demoday_app_my_profile', { p_token: token })) as MyProfile;
+    },
+    async saveProfile(token, p) {
+      ok(
+        await db.rpc('demoday_app_save_profile', {
+          p_token: token,
+          p_phone: p.phone,
+          p_job_title: p.job_title,
+          p_company: p.company,
+          p_investor_profile: p.investor_profile,
+          p_link_network: p.link_network,
+          p_link_capital_interest: p.link_capital_interest,
+        }),
+      );
     },
 
     async adminSignIn(email, password) {

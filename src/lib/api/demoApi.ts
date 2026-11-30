@@ -6,7 +6,7 @@ import { ApiError, type AdminData, type Api, type Attendee, type Rating } from '
  * app sem Supabase configurado. Os dados ficam só neste navegador.
  */
 // v16: dados do portfolio de 29/11, com a NaoeumMapa atualizada (v15: 29/11 cedo).
-const KEY = 'dd-demo-db-v20';
+const KEY = 'dd-demo-db-v21';
 
 interface Db extends AdminData {
   sessions: Record<string, string>; // token → attendee_id
@@ -164,6 +164,34 @@ export function createDemoApi(): Api {
       const existing = db().ratings.find((r) => r.attendee_id === id && r.startup_id === startupId);
       if (existing) Object.assign(existing, { score, interests: clean, updated_at: now() });
       else db().ratings.push({ attendee_id: id, startup_id: startupId, score, interests: clean, created_at: now(), updated_at: now() });
+      save();
+    },
+    async myProfile(token) {
+      await delay();
+      const a = db().attendees.find((x) => x.id === attendeeFor(token))!;
+      return {
+        phone: a.phone ?? null,
+        job_title: a.job_title ?? null,
+        company: a.company,
+        investor_profile: a.investor_profile ?? null,
+        link_network: a.link_network ?? null,
+        link_capital_interest: a.link_capital_interest ?? null,
+        completed_at: a.profile_completed_at ?? null,
+      };
+    },
+    async saveProfile(token, p) {
+      await delay();
+      const a = db().attendees.find((x) => x.id === attendeeFor(token))!;
+      const t = (v: string | null) => v?.trim() || null;
+      Object.assign(a, {
+        phone: t(p.phone),
+        job_title: t(p.job_title),
+        company: t(p.company) ?? a.company,
+        investor_profile: p.investor_profile,
+        link_network: p.link_network,
+        link_capital_interest: p.link_capital_interest,
+        profile_completed_at: now(),
+      });
       save();
     },
 

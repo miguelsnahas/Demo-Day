@@ -17,9 +17,12 @@ interface Props {
   onJury: () => void;
   onMap: () => void;
   onLogout: () => void;
+  onProfile: () => void;
+  /** Perfil ainda não respondido: o link ganha destaque. */
+  profilePending: boolean;
 }
 
-export function Home({ settings, blocks, hasJury, drafts, sent, email, initialScroll, onScrollPos, onOpen, onJury, onMap, onLogout }: Props) {
+export function Home({ settings, blocks, hasJury, drafts, sent, email, initialScroll, onScrollPos, onOpen, onJury, onMap, onLogout, onProfile, profilePending }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState(blocks[0]?.category.id ?? '');
@@ -55,9 +58,14 @@ export function Home({ settings, blocks, hasJury, drafts, sent, email, initialSc
       <header className="pub-header">
         <div className="row">
           <p className="mono">Link Ventures</p>
-          <button type="button" className="linkbtn" onClick={onLogout} title={email}>
-            Sair
-          </button>
+          <div className="acts">
+            <button type="button" className={'linkbtn' + (profilePending ? ' pending' : '')} onClick={onProfile}>
+              {profilePending ? 'Completar perfil' : 'Perfil'}
+            </button>
+            <button type="button" className="linkbtn" onClick={onLogout} title={email}>
+              Sair
+            </button>
+          </div>
         </div>
         <h1 className="title">{settings.name}</h1>
         <div className="pill-row">

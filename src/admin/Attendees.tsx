@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { api } from '../lib/api';
+import { api, investorLabel, networkLabel, yesNo } from '../lib/api';
 import { download, parseAttendees, toCsv } from '../lib/csv';
 import { errorMessage } from '../lib/errors';
 import { fmtDate } from '../lib/format';
@@ -56,7 +56,7 @@ export function Attendees({ data, reload }: PageProps) {
     }
   };
 
-  const list = data.attendees.filter((a) => !q || [a.email, a.name, a.company].some((v) => v?.toLowerCase().includes(q.toLowerCase())));
+  const list = data.attendees.filter((a) => !q || [a.email, a.name, a.company, a.job_title, a.phone].some((v) => v?.toLowerCase().includes(q.toLowerCase())));
 
   return (
     <>
@@ -68,8 +68,20 @@ export function Attendees({ data, reload }: PageProps) {
             download(
               'demo-day-inscritos.csv',
               toCsv(
-                ['email', 'nome', 'empresa', 'acessou_em', 'avaliacoes'],
-                data.attendees.map((a) => [a.email, a.name ?? '', a.company ?? '', a.last_login_at ? new Date(a.last_login_at).toLocaleString('pt-BR') : '', ratingsBy.get(a.id) ?? 0]),
+                ['email', 'nome', 'empresa', 'cargo', 'telefone', 'investidor_de_startups', 'mentor_link_network', 'interesse_link_capital', 'perfil_respondido_em', 'acessou_em', 'avaliacoes'],
+                data.attendees.map((a) => [
+                  a.email,
+                  a.name ?? '',
+                  a.company ?? '',
+                  a.job_title ?? '',
+                  a.phone ?? '',
+                  investorLabel(a.investor_profile),
+                  networkLabel(a.link_network),
+                  yesNo(a.link_capital_interest),
+                  a.profile_completed_at ? new Date(a.profile_completed_at).toLocaleString('pt-BR') : '',
+                  a.last_login_at ? new Date(a.last_login_at).toLocaleString('pt-BR') : '',
+                  ratingsBy.get(a.id) ?? 0,
+                ]),
               ),
             )
           }
@@ -145,9 +157,9 @@ export function Attendees({ data, reload }: PageProps) {
       </div>
 
       <div className="toolbar">
-        <input className="input search" placeholder="Buscar e-mail, nome ou empresa" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input search" placeholder="Buscar nome, e-mail, empresa…" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="muted small">
-          {list.length} de {data.attendees.length} · {data.attendees.filter((a) => a.last_login_at).length} já acessaram
+          {list.length} de {data.attendees.length} · {data.attendees.filter((a) => a.last_login_at).length} já acessaram · {data.attendees.filter((a) => a.profile_completed_at).length} completaram o perfil
         </span>
       </div>
       <div className="card">
@@ -157,9 +169,9 @@ export function Attendees({ data, reload }: PageProps) {
           <table className="tbl">
             <thead>
               <tr>
-                <th>E-mail</th>
-                <th>Nome</th>
-                <th>Empresa</th>
+                <th>Pessoa</th>
+                <th>Empresa · cargo</th>
+                <th>Perfil</th>
                 <th>Último acesso</th>
                 <th className="num">Avaliações</th>
                 <th />
@@ -168,9 +180,26 @@ export function Attendees({ data, reload }: PageProps) {
             <tbody>
               {list.map((a) => (
                 <tr key={a.id}>
-                  <td style={{ fontWeight: 600 }}>{a.email}</td>
-                  <td>{a.name || <span className="zero">—</span>}</td>
-                  <td>{a.company || <span className="zero">—</span>}</td>
+                  <td>
+                    <div style={{ fontWeight: 600 }}>{a.name || a.email}</div>
+                    {a.name && <div className="muted small">{a.email}</div>}
+                    {a.phone && <div className="muted small nowrap">{a.phone}</div>}
+                  </td>
+                  <td>
+                    {a.company || <span className="zero">—</span>}
+                    {a.job_title && <div className="muted small">{a.job_title}</div>}
+                  </td>
+                  <td className="small">
+                    {a.profile_completed_at ? (
+                      <>
+                        <div>{investorLabel(a.investor_profile)}</div>
+                        <div className="muted">Link Network: {networkLabel(a.link_network)}</div>
+                        <div className="muted">Link Capital: {yesNo(a.link_capital_interest)}</div>
+                      </>
+                    ) : (
+                      <span className="zero">Não respondeu</span>
+                    )}
+                  </td>
                   <td className="muted small nowrap">{a.last_login_at ? fmtDate(a.last_login_at) : 'Nunca'}</td>
                   <td className="num">{ratingsBy.get(a.id) ?? 0}</td>
                   <td className="num">
