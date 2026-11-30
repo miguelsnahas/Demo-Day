@@ -6,7 +6,7 @@ import { ApiError, type AdminData, type Api, type Attendee, type Rating } from '
  * app sem Supabase configurado. Os dados ficam só neste navegador.
  */
 // v16: dados do portfolio de 29/11, com a NaoeumMapa atualizada (v15: 29/11 cedo).
-const KEY = 'dd-demo-db-v16';
+const KEY = 'dd-demo-db-v17';
 
 interface Db extends AdminData {
   sessions: Record<string, string>; // token → attendee_id

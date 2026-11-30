@@ -160,8 +160,10 @@ export const SEED_STARTUPS: Startup[] = [
     id: 'brinquedoteka', category_id: 'show', position: 7, name: 'Brinquedoteka', logo_url: null, stand: null,
     website_url: null, instagram_url: null,
     tagline: '',
-    summary: '',
+    summary: 'A Brinquedoteka é uma marca de experiências infantis com oficinas DIY para festas, eventos e famílias, onde as crianças brincam, aprendem e criam.',
     founders: [
+      { name: 'Isadora Bertotti Gonçalves', role: 'Founder' },
+      { name: 'João Victor Ziglio Setembre', role: 'CFO' },
     ],
   },
   {
