@@ -52,7 +52,7 @@ export const SEED_STARTUPS: Startup[] = [
     summary: 'Existe um ciclo silencioso nas escolas: o aluno é mudo e a escola, cega. A Centra mostra quais alunos merecem atenção, com recomendações psicopedagógicas. Hoje, em mais de 10 escolas.',
     founders: [
       { name: 'Felipe Calderan Gambarini', role: 'Co-founder' },
-      { name: 'Pedro Negri', role: 'Co-founder e CTO' },
+      { name: 'Pedro Lemos Negri', role: 'CTO' },
       { name: 'Pedro Pinheiros Costa', role: 'Co-founder' },
     ],
   },
@@ -168,7 +168,7 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'odan-studio', category_id: 'show', position: 8, name: 'Odan Studio', logo_url: null, stand: 3,
-    website_url: null, instagram_url: null,
+    website_url: 'https://odanstudio.com', instagram_url: 'https://www.instagram.com/odanstudio/',
     tagline: '',
     summary: 'Estúdio de IP nativo de IA. Criamos e operamos personagens próprios para marcas: personagens que viram conteúdo, audiência e ativo. Em vez de alugar atenção, a marca constrói a dela.',
     founders: [
