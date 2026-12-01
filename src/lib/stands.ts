@@ -1,7 +1,11 @@
 import type { Startup } from './api/types';
 
-/** Stands do Showcase na planta em U. */
-export const STAND_COUNT = 15;
+/**
+ * Stands do Showcase na planta em L, olhando para o palco:
+ * 5 na lateral esquerda (do palco para o fundo) e o restante no fundo da plateia (da esquerda para a direita).
+ */
+export const STAND_COUNT = 12;
+export const SIDE_COUNT = 5;
 
 export interface StandBox {
   n: number; // 1..STAND_COUNT
@@ -9,39 +13,40 @@ export interface StandBox {
   y: number;
   w: number;
   h: number;
-  side: 'left' | 'base' | 'right';
+  side: 'left' | 'back';
 }
 
-/** Medidas da planta, em unidades do viewBox do SVG. A altura sai de planHeight(). */
-export const PLAN = { width: 340, pad: 10, top: 46, gap: 6, arm: 84, standH: 58, baseH: 78, bottom: 24 };
+/** Medidas da planta, em unidades do viewBox do SVG. */
+export const PLAN = { width: 340, pad: 10, gap: 6, sideW: 118, sideH: 56, backH: 74 };
 
-const perSideOf = (count: number) => Math.ceil(count / 3);
-const baseYOf = (count: number) => {
-  const { top, gap, standH } = PLAN;
-  const perSide = perSideOf(count);
-  return top + perSide * standH + (perSide - 1) * gap + gap;
+const backCountOf = (count: number) => Math.max(0, count - SIDE_COUNT);
+const sideCountOf = (count: number) => Math.min(SIDE_COUNT, count);
+/** Topo da fileira do fundo. */
+export const backY = (count = STAND_COUNT) => {
+  const { pad, gap, sideH } = PLAN;
+  const side = sideCountOf(count);
+  return pad + side * sideH + side * gap;
 };
 
-/** Altura da planta para `count` stands (cresce com os braços do U). */
-export const planHeight = (count = STAND_COUNT) => baseYOf(count) + PLAN.baseH + PLAN.bottom;
+/** Altura total da planta. */
+export const planHeight = (count = STAND_COUNT) => backY(count) + PLAN.backH + PLAN.pad;
 
-/**
- * Posição de cada stand no U, na ordem de quem caminha a partir da entrada:
- * desce o braço esquerdo, atravessa o fundo e sobe o braço direito (com 15: 1–5, 6–10, 11–15).
- */
+/** Área do palco e da plateia: à direita da lateral, acima do fundo. */
+export function hallArea(count = STAND_COUNT) {
+  const { width, pad, gap, sideW } = PLAN;
+  const x = pad + sideW + gap * 2;
+  return { x, y: pad, w: width - pad - x, h: backY(count) - gap * 2 - pad };
+}
+
 export function standLayout(count = STAND_COUNT): StandBox[] {
-  const { width, pad, top, gap, arm, standH, baseH } = PLAN;
-  const perSide = perSideOf(count);
-  const baseY = baseYOf(count);
-  const baseW = (width - 2 * pad - (perSide - 1) * gap) / perSide;
+  const { width, pad, gap, sideW, sideH, backH } = PLAN;
+  const side = sideCountOf(count);
+  const back = backCountOf(count);
+  const backW = back ? (width - 2 * pad - (back - 1) * gap) / back : 0;
+  const y = backY(count);
   const boxes: StandBox[] = [];
-  for (let i = 0; i < count; i++) {
-    const side = i < perSide ? 'left' : i < perSide * 2 ? 'base' : 'right';
-    const k = i % perSide;
-    if (side === 'left') boxes.push({ n: i + 1, side, x: pad, y: top + k * (standH + gap), w: arm, h: standH });
-    else if (side === 'base') boxes.push({ n: i + 1, side, x: pad + k * (baseW + gap), y: baseY, w: baseW, h: baseH });
-    else boxes.push({ n: i + 1, side, x: width - pad - arm, y: top + (perSide - 1 - k) * (standH + gap), w: arm, h: standH });
-  }
+  for (let i = 0; i < side; i++) boxes.push({ n: i + 1, side: 'left', x: pad, y: pad + i * (sideH + gap), w: sideW, h: sideH });
+  for (let k = 0; k < back; k++) boxes.push({ n: side + k + 1, side: 'back', x: pad + k * (backW + gap), y, w: backW, h: backH });
   return boxes;
 }
 

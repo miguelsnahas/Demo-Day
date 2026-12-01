@@ -337,3 +337,10 @@ img.avatar { object-fit: cover; padding: 0; }
 .quick-row { display: grid; gap: 8px; margin-top: 16px; }
 .quick-btn { min-height: 56px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--navy); background: var(--white); color: var(--navy); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .quick-btn:active { background: var(--paper); }
+
+/* Planta em L: palco, plateia e logos nos stands */
+.plan-stage { fill: var(--navy-2); }
+.plan-stage-label { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--white); }
+.plan-seats { stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 6; }
+.stand.taken rect.stand-logo-bg, .stand rect.stand-logo-bg { fill: var(--white); stroke: none; stroke-dasharray: none; }
+.stand .stand-initials { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--navy); }
