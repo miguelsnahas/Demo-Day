@@ -152,7 +152,7 @@ export const SEED_STARTUPS: Startup[] = [
     tagline: '',
     summary: '',
     founders: [
-      { name: 'Lorenzo de Oliveira Dias', role: 'CEO' },
+      { name: 'Lorenzo Dias', role: 'CEO' },
       { name: 'Sofia Brito Caribé da Costa Pinto', role: 'CMO' },
     ],
   },
@@ -177,9 +177,9 @@ export const SEED_STARTUPS: Startup[] = [
   },
   {
     id: 'how', category_id: 'show', position: 9, name: 'How', logo_url: null, stand: 5,
-    website_url: null, instagram_url: null,
+    website_url: 'https://www.wearehow.com.br', instagram_url: 'https://instagram.com/wearehow__',
     tagline: '',
-    summary: '',
+    summary: 'Marca de bem-estar para novas gerações. A HOW to Recover é a única linha completa de recuperação para o dia e a noite, em sachê: hidratação, treino e sono, aprovada pela Anvisa.',
     founders: [
       { name: 'João Lucas Coutinho Ramos', role: 'CEO' },
       { name: 'Leonardo Ferreira Ceron', role: 'CEO' },
