@@ -141,3 +141,4 @@ describe('toggleInvestor', () => {
     expect(toggleInvestor(['interested'], 'vc')).toEqual(['vc']);
   });
 });
+it('fmtAvg mostra a média com duas casas', async () => { const { fmtAvg } = await import('./results'); expect(fmtAvg(4.5)).toBe('4,50'); expect(fmtAvg(3.666)).toBe('3,67'); expect(fmtAvg(null)).toBe('—'); });

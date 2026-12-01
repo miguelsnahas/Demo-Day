@@ -48,4 +48,4 @@ export function connectionRows(ratings: Rating[], attendees: Attendee[], startup
     .sort((a, b) => b.rating.updated_at.localeCompare(a.rating.updated_at));
 }
 
-export const fmtAvg = (n: number | null) => (n == null ? '—' : n.toFixed(1).replace('.', ','));
+export const fmtAvg = (n: number | null) => (n == null ? '—' : n.toFixed(2).replace('.', ','));
