@@ -82,12 +82,16 @@ export function Login({ settings, notice, onLogin }: { settings?: EventSettings;
           <label htmlFor="login-email" className="mono">
             E-mail cadastrado no evento
           </label>
+          <p className="login-note" id="login-email-note">
+            Use o <b>e‑mail do seu cadastro no Sympla</b>. Se você é aluno, use o <b>seu e‑mail da Link</b>.
+          </p>
           <input
             id="login-email"
             type="email"
             autoComplete="email"
             inputMode="email"
             placeholder="voce@empresa.com"
+            aria-describedby="login-email-note"
             value={email}
             className={error ? 'err' : ''}
             aria-invalid={!!error}

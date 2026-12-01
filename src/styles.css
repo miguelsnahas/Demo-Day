@@ -344,3 +344,5 @@ img.avatar { object-fit: cover; padding: 0; }
 .plan-seats { stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 6; }
 .stand.taken rect.stand-logo-bg, .stand rect.stand-logo-bg { fill: var(--white); stroke: none; stroke-dasharray: none; }
 .stand .stand-initials { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--navy); }
+.login .login-note { margin: 0 0 4px; padding: 10px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: rgba(255, 255, 255, 0.06); font-size: 14px; line-height: 1.45; color: var(--white); }
+.login .login-note b { font-weight: 700; color: var(--gold); }

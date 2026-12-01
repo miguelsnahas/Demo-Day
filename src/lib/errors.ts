@@ -4,7 +4,7 @@ export function errorMessage(e: unknown): string {
   if (e instanceof ApiError) {
     switch (e.code) {
       case 'not_registered':
-        return 'E-mail não encontrado na lista de inscritos. Use o e-mail da sua inscrição no Demo Day.';
+        return 'E-mail não encontrado na lista de inscritos. Use o e-mail do seu cadastro no Sympla (alunos: o e-mail da Link).';
       case 'invalid_session':
         return 'Sua sessão expirou. Entre novamente.';
       case 'voting_closed':
