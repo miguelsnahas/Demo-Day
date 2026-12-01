@@ -95,7 +95,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'groselia', category_id: 'show', position: 1, name: 'Groselia', logo_url: null, stand: null,
+    id: 'groselia', category_id: 'show', position: 1, name: 'Groselia', logo_url: null, stand: 7,
     website_url: 'https://groselia.com/en', instagram_url: 'https://www.instagram.com/trygroselia',
     tagline: '',
     summary: 'A Groselia é uma agência de conteúdo que usa IA e tecnologia própria para cuidar das redes sociais de empresas e marcas pessoais.',
@@ -105,7 +105,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'brinquedoteka', category_id: 'show', position: 2, name: 'Brinquedoteka', logo_url: null, stand: null,
+    id: 'brinquedoteka', category_id: 'show', position: 2, name: 'Brinquedoteka', logo_url: null, stand: 10,
     website_url: null, instagram_url: null,
     tagline: '',
     summary: 'A Brinquedoteka é uma marca de experiências infantis com oficinas DIY para festas, eventos e famílias, onde as crianças brincam, aprendem e criam.',
@@ -115,7 +115,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'monttco', category_id: 'show', position: 3, name: 'MonttCO', logo_url: null, stand: null,
+    id: 'monttco', category_id: 'show', position: 3, name: 'MonttCO', logo_url: null, stand: 2,
     website_url: 'https://www.monttco.com', instagram_url: 'https://www.instagram.com/monttco/',
     tagline: '',
     summary: 'A MONTT CO. é uma marca de lifestyle e streetwear que une autenticidade, estilo e inovação. Criamos peças exclusivas, com identidade própria, para quem busca viver o lifestyle de viver a vida.',
@@ -127,7 +127,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'agrosaf-radar', category_id: 'show', position: 4, name: 'Agrosaf Radar', logo_url: null, stand: null,
+    id: 'agrosaf-radar', category_id: 'show', position: 4, name: 'Agrosaf Radar', logo_url: null, stand: 9,
     website_url: 'https://agrosafradar.com.br/', instagram_url: 'https://www.instagram.com/agrosafradar/',
     tagline: '',
     summary: 'Vigilância por satélite para propriedades rurais: alertas de invasão, desmatamento e construção com prova documental, e análises de solo, crédito de carbono, conformidade ambiental e minérios.',
@@ -136,7 +136,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'persint', category_id: 'show', position: 5, name: 'Persint', logo_url: null, stand: null,
+    id: 'persint', category_id: 'show', position: 5, name: 'Persint', logo_url: null, stand: 6,
     website_url: 'https://persint.ai', instagram_url: 'https://www.instagram.com/persint.ai?bqrl=MWFhamg3Z2UwNWl5Zg==',
     tagline: '',
     summary: 'A Persint cria agentes de IA que conduzem a jornada do cliente em vendas, atendimento e relacionamento, integrados aos sistemas e às regras de cada empresa. A constante da experiência do cliente.',
@@ -147,7 +147,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'nero-skincare-for-men', category_id: 'show', position: 6, name: 'Nero Skincare For Men', logo_url: null, stand: null,
+    id: 'nero-skincare-for-men', category_id: 'show', position: 6, name: 'Nero Skincare For Men', logo_url: null, stand: 8,
     website_url: 'https://www.neroformen.com', instagram_url: 'https://instagram.com/neroformenn',
     tagline: '',
     summary: '',
@@ -157,7 +157,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'mevo', category_id: 'show', position: 7, name: 'MEVO', logo_url: null, stand: null,
+    id: 'mevo', category_id: 'show', position: 7, name: 'MEVO', logo_url: null, stand: 12,
     website_url: 'https://mevoia.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', instagram_url: 'https://www.instagram.com/mevo.ia?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==',
     tagline: '',
     summary: 'A Mevo é a ponte entre o corretor e a imobiliária, conectando os sistemas que ela já usa e ajudando o dono a estruturar e gerir toda a jornada do corretor, da atração à retenção, com IA.',
@@ -167,7 +167,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'odan-studio', category_id: 'show', position: 8, name: 'Odan Studio', logo_url: null, stand: null,
+    id: 'odan-studio', category_id: 'show', position: 8, name: 'Odan Studio', logo_url: null, stand: 3,
     website_url: null, instagram_url: null,
     tagline: '',
     summary: 'Estúdio de IP nativo de IA. Criamos e operamos personagens próprios para marcas: personagens que viram conteúdo, audiência e ativo. Em vez de alugar atenção, a marca constrói a dela.',
@@ -176,7 +176,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'how', category_id: 'show', position: 9, name: 'How', logo_url: null, stand: null,
+    id: 'how', category_id: 'show', position: 9, name: 'How', logo_url: null, stand: 5,
     website_url: null, instagram_url: null,
     tagline: '',
     summary: '',
@@ -186,7 +186,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'vitra-energy', category_id: 'show', position: 10, name: 'Vitra Energy', logo_url: null, stand: null,
+    id: 'vitra-energy', category_id: 'show', position: 10, name: 'Vitra Energy', logo_url: null, stand: 1,
     website_url: 'https://shopvitra.com.br/', instagram_url: 'https://www.instagram.com/heyvitra?igsi=MXA0bXBxbzR6aXVqMA%3D%3D&utm_source=qr',
     tagline: '',
     summary: 'A Vitra Energy é um energético natural e funcional para jovens que buscam energia, foco e vitalidade. Com cafeína natural e ingredientes funcionais, acompanha uma rotina ativa, saudável e dinâmica.',
@@ -196,7 +196,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'senia', category_id: 'show', position: 11, name: 'Senia', logo_url: null, stand: null,
+    id: 'senia', category_id: 'show', position: 11, name: 'Senia', logo_url: null, stand: 11,
     website_url: 'https://usesenia.com', instagram_url: 'https://www.instagram.com/senia.saude/',
     tagline: '',
     summary: 'A Senia é a plataforma de IA que melhora a comunicação entre clínicas e pacientes no WhatsApp, Ligação e outros canais, gerando mais agendamentos e relacionamentos duradouros.',
@@ -206,7 +206,7 @@ export const SEED_STARTUPS: Startup[] = [
     ],
   },
   {
-    id: 'auro-financas', category_id: 'show', position: 12, name: 'Auro Finanças', logo_url: null, stand: null,
+    id: 'auro-financas', category_id: 'show', position: 12, name: 'Auro Finanças', logo_url: null, stand: 4,
     website_url: 'https://aurofinancas.com/', instagram_url: 'https://www.instagram.com/golden.financas/',
     tagline: '',
     summary: 'Investir é complicado e consultoria é cara. A Auro une IA e assessores humanos para tornar isso mais acessível: analisa sua carteira, envia alertas e ajuda você a decidir com clareza e simplicidade.',

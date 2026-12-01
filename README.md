@@ -2,7 +2,7 @@
 
 App do Demo Day em duas partes:
 
-- **App do público** (`/`, celular): a pessoa entra com o e-mail cadastrado e um código de 6 dígitos enviado a ele (em cada aparelho novo), vê a ordem dos pitchs, dá nota de 1 a 5 e sinaliza interesse (investir, fazer negócio, ser parceiro, ser mentor, ficar informado). Mesma estética do protótipo. Inclui o **mapa dos stands**: planta em U com os 15 stands do Showcase; tocar num stand abre a startup.
+- **App do público** (`/`, celular): a pessoa entra com o e-mail cadastrado e um código de 6 dígitos enviado a ele (em cada aparelho novo), vê a ordem dos pitchs, dá nota de 1 a 5 e sinaliza interesse (investir, fazer negócio, ser parceiro, ser mentor, ficar informado). Mesma estética do protótipo. Inclui o **mapa dos stands**: planta em L com os 12 stands do Showcase (5 na lateral esquerda do palco e 7 no fundo da plateia); tocar num stand abre a startup.
 - **Admin** (`/admin`, desktop): sobe a lista de e-mails liberados, acompanha os resultados ao vivo por startup, vê os pedidos de conexão (quem, qual startup, qual interesse), edita startups, blocos, jurados e abre/encerra a votação. Tudo exporta em CSV (abre direto no Excel).
 
 Cada resposta fica no banco ligada a quem respondeu (`ratings`: e-mail × startup × nota × interesses). Se a pessoa reenvia, a resposta é atualizada, não duplicada.

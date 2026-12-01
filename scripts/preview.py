@@ -66,7 +66,7 @@ def update_seed(blocks, startups):
             '// ficam de fora: a prévia publicada recebe as imagens por window.__DD_DEMO_IMAGES__; sem elas, iniciais.\n'
             'export const SEED_STARTUPS: Startup[] = [\n')
     for x in startups:
-        out += (f"  {{\n    id: {q(slug(x['name']))}, category_id: {q(x['block_id'])}, position: {x['position']}, name: {q(x['name'])}, logo_url: null, stand: null,\n"
+        out += (f"  {{\n    id: {q(slug(x['name']))}, category_id: {q(x['block_id'])}, position: {x['position']}, name: {q(x['name'])}, logo_url: null, stand: {x.get('stand') if x.get('stand') is not None else 'null'},\n"
                 f"    website_url: {q(x.get('website_url'))}, instagram_url: {q(x.get('instagram_url'))},\n"
                 f"    tagline: {q(x.get('tagline') or '')},\n    summary: {q(x.get('summary') or '')},\n    founders: [\n")
         for f in x['founders']:

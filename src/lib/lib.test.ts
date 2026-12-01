@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseAttendees, toCsv } from './csv';
 import { buildLineup, pitchIndex, shortName } from './lineup';
 import { aggregate, connectionRows } from './results';
-import { PLAN, planHeight, standLayout, standOccupants } from './stands';
+import { PLAN, hallArea, planHeight, standLayout, standOccupants } from './stands';
 import { instagramLabel, normalizeUrl, siteLabel } from './links';
 import { SEED_CATEGORIES, SEED_STARTUPS } from './api/seed';
 import type { Rating } from './api/types';
@@ -73,18 +73,20 @@ it('toCsv escapa separador e aspas', () => {
 describe('standLayout', () => {
   const boxes = standLayout();
 
-  it('distribui 15 stands em U: 5 em cada braço e 5 no fundo', () => {
-    expect(boxes).toHaveLength(15);
-    expect(boxes.map((b) => b.side)).toEqual([...Array(5).fill('left'), ...Array(5).fill('base'), ...Array(5).fill('right')]);
+  it('distribui 12 stands em L: 5 na lateral esquerda e 7 no fundo', () => {
+    expect(boxes).toHaveLength(12);
+    expect(boxes.map((b) => b.side)).toEqual([...Array(5).fill('left'), ...Array(7).fill('back')]);
   });
 
-  it('numera no sentido de quem anda: desce à esquerda, cruza o fundo, sobe à direita', () => {
-    const left = boxes.filter((b) => b.side === 'left').map((b) => b.y);
-    const base = boxes.filter((b) => b.side === 'base').map((b) => b.x);
-    const right = boxes.filter((b) => b.side === 'right').map((b) => b.y);
-    expect(left).toEqual([...left].sort((a, b) => a - b));
-    expect(base).toEqual([...base].sort((a, b) => a - b));
-    expect(right).toEqual([...right].sort((a, b) => b - a));
+  it('numera do palco para o fundo na lateral e da esquerda para a direita no fundo', () => {
+    const left = boxes.filter((b) => b.side === 'left');
+    const back = boxes.filter((b) => b.side === 'back');
+    expect(left.map((b) => b.y)).toEqual([...left.map((b) => b.y)].sort((a, b) => a - b));
+    expect(back.map((b) => b.x)).toEqual([...back.map((b) => b.x)].sort((a, b) => a - b));
+    // o fundo fica abaixo de toda a lateral, e o palco/plateia não invade nenhum stand
+    expect(Math.min(...back.map((b) => b.y))).toBeGreaterThan(Math.max(...left.map((b) => b.y + b.h)));
+    const hall = hallArea();
+    for (const b of boxes) expect(hall.x >= b.x + b.w || hall.y + hall.h <= b.y).toBe(true);
   });
 
   it('cabe na planta e nenhum stand encosta em outro', () => {
@@ -100,7 +102,7 @@ describe('standLayout', () => {
   });
 
   it('mapeia cada stand ocupado para a sua startup', () => {
-    const m = standOccupants(SEED_STARTUPS.map((s) => (s.id === 'drafted' ? { ...s, stand: 3 } : s)));
+    const m = standOccupants(SEED_STARTUPS.map((s) => ({ ...s, stand: s.id === 'drafted' ? 3 : null })));
     expect(m.get(3)?.name).toBe('Drafted');
     expect(m.size).toBe(1);
   });
