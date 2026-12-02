@@ -142,3 +142,16 @@ describe('toggleInvestor', () => {
   });
 });
 it('fmtAvg mostra a média com duas casas', async () => { const { fmtAvg } = await import('./results'); expect(fmtAvg(4.5)).toBe('4,50'); expect(fmtAvg(3.666)).toBe('3,67'); expect(fmtAvg(null)).toBe('—'); });
+
+it('fetchAll lê todas as páginas, além do limite de 1.000 linhas do Supabase', async () => {
+  const { fetchAll } = await import('./api/supabaseApi');
+  const rows = Array.from({ length: 2318 }, (_, i) => i);
+  const calls: [number, number][] = [];
+  const got = await fetchAll<number>(async (from, to) => {
+    calls.push([from, to]);
+    return { data: rows.slice(from, Math.min(to + 1, from + 1000)), error: null };
+  });
+  expect(got).toHaveLength(2318);
+  expect(got[2317]).toBe(2317);
+  expect(calls).toEqual([[0, 999], [1000, 1999], [2000, 2999]]);
+});
