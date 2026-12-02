@@ -1,5 +1,5 @@
 import { createClient, type PostgrestError } from '@supabase/supabase-js';
-import { ApiError, type Api, type ApiErrorCode, type AttendeeSession, type MyProfile, type MyRating, type PortfolioCompany, type PublicData, type Startup } from './types';
+import { ApiError, type Api, type ApiErrorCode, type Attendee, type AttendeeSession, type MyProfile, type MyRating, type PortfolioCompany, type PublicData, type Rating, type Startup } from './types';
 
 const KNOWN: ApiErrorCode[] = ['not_registered', 'invalid_session', 'voting_closed', 'invalid_code', 'code_expired', 'too_many_attempts', 'rate_limited'];
 
@@ -28,6 +28,20 @@ function fail(error: PostgrestError | Error | null): never {
 function ok<T>({ data, error }: { data: T | null; error: PostgrestError | null }): T {
   if (error) fail(error);
   return data as T;
+}
+
+/**
+ * O Supabase devolve no máximo 1.000 linhas por consulta (limite do servidor, que ignora um
+ * .range maior). Lê em páginas até a última vir incompleta, numa ordem estável.
+ */
+const PAGE = 1000;
+export async function fetchAll<R>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: PostgrestError | null }>): Promise<R[]> {
+  const out: R[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const rows = ok(await page(from, from + PAGE - 1)) as R[];
+    out.push(...rows);
+    if (rows.length < PAGE) return out;
+  }
 }
 
 export function createSupabaseApi(url: string, key: string): Api {
@@ -112,10 +126,12 @@ export function createSupabaseApi(url: string, key: string): Api {
     async getAdminData() {
       const [pub, attendees, ratings] = await Promise.all([
         getPublicData(),
-        db.from(T.attendees).select('*').order('email').range(0, 9999),
-        db.from(T.ratings).select('*').order('updated_at', { ascending: false }).range(0, 49999),
+        fetchAll<Attendee>((from, to) => db.from(T.attendees).select('*').order('email').order('id').range(from, to)),
+        fetchAll<Rating>((from, to) =>
+          db.from(T.ratings).select('*').order('updated_at', { ascending: false }).order('attendee_id').order('startup_id').range(from, to),
+        ),
       ]);
-      return { ...pub, attendees: ok(attendees), ratings: ok(ratings) };
+      return { ...pub, attendees, ratings };
     },
     async upsertAttendees(rows) {
       if (!rows.length) return 0;
